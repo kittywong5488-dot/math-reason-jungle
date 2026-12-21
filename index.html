@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>數學原因叢林</title>
+<meta name="description" content="A jungle of 35 DSE maths geometry reasons, each drawn only with moving lines in ink, red and ochre on paper (after Byrne's coloured Euclid). Reasons fly, sway or slide across the page, a random batch each load, each with its own stroke weight. Click one to freeze it, drag sideways to change its angle and read the explanation; press gather to make a group form a shape and watch the step-by-step proof.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one paper field, ground line, figures that fly, sway or slide. Header, chips and a side card float above. */
+:root{
+  --paper:#f5f2ea; --ink:#1d1c1a; --red:#c9372c; --yel:#e8b83a; --mute:#8d887c;
+  --serif:'Noto Serif TC','Songti TC','Noto Serif CJK TC',serif;
+  --sans:'Noto Sans TC','PingFang TC','Noto Sans CJK TC',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#15171c;--ink:#ece7da;--red:#ef6a5a;--yel:#e6b84a;--mute:#8a8d96;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#15171c;--ink:#ece7da;--red:#ef6a5a;--yel:#e6b84a;--mute:#8a8d96;color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;pointer-events:none;
+  padding-top:max(14px,env(safe-area-inset-top,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{text-shadow:0 0 8px var(--paper),0 0 3px var(--paper);margin:0;font:900 clamp(26px,4vw,40px)/1 var(--serif);letter-spacing:.04em}
+.sub{margin:6px 0 0;font:400 13px/1.4 var(--sans);color:var(--mute)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+button{font:500 13px/1 var(--sans);color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:9px 14px;cursor:pointer;border-radius:0}
+button:hover{background:var(--ink);color:var(--paper)}
+button.pri{background:var(--ink);color:var(--paper)}
+button.pri:hover{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#tip{position:fixed;left:0;top:0;max-width:min(300px,calc(100vw - 32px));background:var(--paper);border:2px solid var(--ink);padding:9px 12px 10px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:4}
+#tip.on{opacity:1}
+#tip .n{font:900 16px/1.25 var(--serif)}
+#tip .a{font:400 12px/1.4 var(--mono);color:var(--mute);margin-top:2px}
+#tip .r{font:500 14.5px/1.4 var(--mono);color:var(--red);margin-top:5px}
+.dock{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
+  padding-bottom:max(12px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.dock>*{pointer-events:auto}
+#hint{font:400 13px/1.4 var(--sans);color:var(--mute);text-align:center;pointer-events:none}
+#bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:var(--paper);border:2px solid var(--ink);padding:8px 12px;font-size:14px;max-width:100%}
+#bar[hidden]{display:none}
+#bar b{font-family:var(--serif)}
+.chips{display:flex;gap:8px;max-width:100%;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;white-space:nowrap;padding:8px 12px}
+.chip.on{background:var(--ink);color:var(--paper)}
+#panel{position:fixed;z-index:5;background:var(--paper);border:2px solid var(--ink);overflow-y:auto;overscroll-behavior:contain;
+  left:0;right:0;bottom:0;max-height:60%;
+  padding-block:16px max(16px,env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+#panel[hidden]{display:none}
+@media (min-width:820px){#panel{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:84px;bottom:auto;width:360px;max-height:calc(100% - 84px - 150px);padding:20px}}
+#px{position:absolute;top:8px;right:10px;width:32px;height:32px;border:none;background:transparent;font-size:24px;line-height:1;padding:0}
+.tag{font:400 12.5px/1.4 var(--sans);color:var(--mute);margin-right:34px}
+#pbody h2{margin:6px 34px 8px 0;font:900 21px/1.3 var(--serif);text-wrap:balance}
+#pbody p{margin:10px 0;font-size:15px;line-height:1.75}
+.ab{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:2px 0 6px}
+.ab span{font-size:12px;color:var(--mute)}
+code{font-family:var(--mono);font-size:13px;background:color-mix(in srgb,var(--yel) 30%,transparent);padding:2px 7px;overflow-wrap:anywhere}
+.tip{font-size:14px;color:var(--mute)}
+.tip b{color:var(--ink);margin-right:8px}
+.btn{margin-top:10px;width:100%;padding:11px 14px;font-weight:700;font-size:14.5px;background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.lg{margin:16px 0 6px;font-size:13px;font-weight:700}
+.lst{display:flex;flex-wrap:wrap;gap:6px}
+.lst button{padding:5px 10px;font-size:13px;border-width:1.5px}
+.dg{display:block;width:100%;height:auto;margin:10px 0 6px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.dg [data-s]{opacity:0;transition:opacity .5s}
+.dg [data-s].on{opacity:1}
+.dg .ln{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dg .dash{stroke-dasharray:6 5}
+.dg .thin{stroke-width:1.4}
+.dg .nf{fill:none}
+.dg .dot{fill:var(--ink)}
+.dg .lbl{fill:var(--ink);font:700 12px var(--sans)}
+.dg .lbl.sm{font-size:11px}
+.dg .lbl.big{font-size:13px}
+.dg .wg{fill-opacity:.4;stroke-width:1.5}
+.dg .w1{fill:var(--red);stroke:var(--red)}
+.dg .w2{fill:var(--yel);stroke:var(--yel)}
+.dg .w3{fill:var(--ink);stroke:var(--ink);fill-opacity:.18}
+.dg .f1{fill:var(--red);fill-opacity:.28;stroke:none}
+.dg .f2{fill:var(--yel);fill-opacity:.4;stroke:none}
+.dg .f3{fill:var(--ink);fill-opacity:.14;stroke:none}
+.dg .hl{animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+.st{margin:8px 0 0;padding-left:22px}
+.st li{margin:8px 0;font-size:14.5px;line-height:1.7;color:var(--mute)}
+.st li.cur{color:var(--ink)}
+.ctl{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ctl button{padding:6px 12px;font-size:13px;border-width:1.5px}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl .cnt{font-family:var(--mono);font-size:12.5px;color:var(--mute);flex:1;text-align:center}
+@media (max-width:520px){.sub{display:none}button{padding:8px 11px}}
+@media (prefers-reduced-motion:reduce){.dg [data-s]{transition:none}.dg .hl{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="數學原因叢林：多個幾何原因，線條自己移動"></canvas>
+<header>
+  <div><h1>數學原因叢林</h1><p class="sub">DSE 演繹幾何 · 35 個 reason · 撳任何圖形睇解釋</p></div>
+  <div class="btns"><button id="bList">清單</button><button id="shuf">換一批</button><button id="pz">暫停</button></div>
+</header>
+<div id="tip" role="status"><div class="n"></div><div class="a"></div><div class="r"></div></div>
+<div class="dock">
+  <div id="hint">撳一個圖形，佢會停低；左右移動滑鼠，自己改變角度。</div>
+</div>
+<aside id="panel" hidden aria-live="polite"><button id="px" aria-label="關閉">×</button><div id="pbody"></div></aside>
+<script>
+(function(){
+var D=Math.PI/180,TAU=Math.PI*2;
+function $(id){return document.getElementById(id)}
+var cv=$('cv'),cx=cv.getContext('2d'),tip=$('tip'),bar=$('bar'),pz=$('pz');
+var tN=tip.querySelector('.n'),tA=tip.querySelector('.a'),tR=tip.querySelector('.r');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W=0,H=0,dpr=1,k=60,GY=0,paused=reduce,rt=0,last=0;
+var col={ink:'#1d1c1a',red:'#c9372c',yel:'#e8b83a',paper:'#f5f2ea'};
+function rnd(a,b){return a+Math.random()*(b-a)}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(a){while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return a}
+var RAW=[
+ [0,'180°','直線上的鄰角','adj. ∠s on st. line','喺同一條直線上、同一邊嘅角，加埋等於 180°。'],
+ [0,'360°','同頂角','∠s at a pt.','圍住同一個點嘅所有角，加埋等於 360°。'],
+ [0,'∠=∠','對頂角','vert. opp. ∠s','兩條直線相交，相對嘅兩隻角相等。','兩條都要係直線先用得，折線唔可以。'],
+ [0,'F','同位角','corr. ∠s','兩條平行線被一條截線所截，位置相同（成個 F 字）嘅角相等。','要先有 AB // CD 呢個條件，否則唔可以用。'],
+ [0,'Z','內錯角','alt. ∠s','平行線之間、截線兩旁（成個 Z 字）嘅角相等。','逆定理：如果內錯角相等，就可以證明兩線平行。'],
+ [0,'C','同旁內角','int. ∠s','平行線之間、截線同一旁（成個 C 字）嘅角互補，加埋等於 180°。'],
+ [1,'180°','三角形內角和','∠ sum of Δ','三角形三隻內角加埋等於 180°。'],
+ [1,'ext','三角形外角','ext. ∠ of Δ','將一條邊延長，所得嘅外角等於另外兩隻內對角之和。'],
+ [1,'等腰','等腰三角形性質','prop. of isos. Δ','若 AB = AC，則 ∠B = ∠C（等腰Δ底角）；反過來，若 ∠B = ∠C，則 AB = AC（等角對邊）。頂角嘅平分線亦會垂直平分底邊。'],
+ [1,'½','中點定理','mid-pt. theorem','連接三角形兩邊中點嘅線段，平行於第三邊，而且長度係第三邊嘅一半。'],
+ [1,'c²','畢氏定理','Pyth. theorem','直角三角形入面，斜邊嘅平方等於另外兩邊平方之和：c² = a² + b²。','要先確定有一隻直角。'],
+ [1,'≅','全等三角形','≅Δ','可以用 SSS、SAS、ASA、AAS 或 RHS 證明兩個三角形全等，之後對應邊、對應角相等（corr. sides / corr. ∠s, ≅Δ）。'],
+ [1,'~','相似三角形','~Δ','可以用 AAA、三邊成比例、或兩邊成比例且夾角相等證明相似，之後對應角相等、對應邊成比例。','相似圖形面積比 = 邊長比²，唔好同「等高三角形面積比 = 底比」混淆。'],
+ [2,'∥gm','平行四邊形性質','prop. of parallelogram','對邊相等、對角相等、對角線互相平分。反過來，只要證到一組對邊相等且平行，就係平行四邊形。'],
+ [2,'4=','菱形性質','prop. of rhombus','四邊相等，對角線互相垂直，而且平分頂角，同時具備平行四邊形所有性質。'],
+ [2,'kite','鷂形性質','prop. of kite','對角線互相垂直；其中一條對角線平分另一條，並平分兩端嘅頂角。'],
+ [2,'//','梯形性質','prop. of trapezium','一組對邊平行；同一條斜邊上嘅兩隻內角加埋等於 180°。'],
+ [2,'(n−2)','多邊形內角和','∠ sum of polygon','n 邊形嘅內角和 = (n − 2) × 180°；正 n 邊形每隻內角 = (n − 2) × 180° ÷ n。'],
+ [2,'Σ360','多邊形外角和','ext. ∠s sum of polygon','凸多邊形嘅外角和永遠係 360°；正 n 邊形每隻外角 = 360° ÷ n。'],
+ [3,'⊥→½','圓心至弦嘅垂線平分弦','⊥ from centre bisects chord','由圓心向弦畫垂線，垂線會平分呢條弦。',null,'⊥ from centre bisects chord'],
+ [3,'O→M','圓心至弦中點嘅連線垂直弦','line joining centre and mid-pt. of chord ⊥ chord','連接圓心同弦嘅中點，所得嘅線垂直於呢條弦。',null,'centre–mid-pt. line ⊥ chord'],
+ [3,'⊥平分','弦嘅垂直平分線穿過圓心','⊥ bisector of chord passes through centre','一條弦嘅垂直平分線一定經過圓心。',null,'⊥ bisector passes thru centre'],
+ [3,'=距','等弦與圓心等距','eq. chords equidistant from centre','兩條等長嘅弦，到圓心嘅距離相等。',null,'eq. chords equidistant'],
+ [3,'=弦','與圓心等距嘅弦等長','chords equidistant from centre eq.','到圓心距離相等嘅弦，長度相等。',null,'chords equidistant eq.'],
+ [4,'2∠','圓心角兩倍於圓周角','∠ at centre twice ∠ at circumference','同一段弧所對嘅圓心角，係圓周角嘅兩倍。',null,'∠ at centre twice ∠ at ⊙ce'],
+ [4,'90°','半圓上嘅圓周角','∠ in semi-circle','直徑所對嘅圓周角係 90°。'],
+ [4,'=∠','同弓形內嘅圓周角','∠s in the same segment','同一段弧所對、喺同一弓形內嘅圓周角相等。','逆定理：如果角相等，四點就共圓。'],
+ [4,'180°','圓內接四邊形對角','opp. ∠s, cyclic quad.','圓內接四邊形嘅對角互補，加埋等於 180°。'],
+ [4,'ext','圓內接四邊形外角','ext. ∠, cyclic quad.','圓內接四邊形嘅外角，等於內對角。'],
+ [4,'弧∝∠','弧與圓心角成比例','arcs prop. to ∠s at centre','同一個圓入面，弧長同圓心角成正比；等角對等弧，等弧對等角。'],
+ [4,'弧=弦','等弧對等弦','equal arcs, equal chords','等長嘅弧所對嘅弦等長；反過來，等長嘅弦所對嘅弧亦等長。'],
+ [5,'⊥r','切線垂直半徑','tangent ⊥ radius','切線同過切點嘅半徑互相垂直。'],
+ [5,'PT=PT','切線性質','tangent properties','由圓外一點畫兩條切線，兩條切線等長；而且圓外點同圓心嘅連線，平分兩條切線之間嘅角。'],
+ [5,'交錯','交錯弓形上的圓周角','∠ in alt. segment','切線同弦所夾嘅角，等於交錯弓形內嘅圓周角。'],
+ [5,'逆交錯','交錯弓形圓周角逆定理','converse of ∠ in alt. segment','如果一條直線同弦所夾嘅角，等於交錯弓形內嘅圓周角，噉條直線就係切線。',null,'conv. of ∠ in alt. segment']
+];
+var OLD=(function(){
+function pentPts(){const p=[];for(let k=0;k<5;k++){const a=(-90+72*k)*Math.PI/180;p.push([.5+.46*Math.cos(a),.54+.46*Math.sin(a)])}return p}
+const PE=pentPts();
+const f4A=[.5+.46*Math.cos(Math.PI*5/6),.5+.46*Math.sin(Math.PI*5/6)],f4B=[.5+.46*Math.cos(Math.PI/6),.5+.46*Math.sin(Math.PI/6)];
+const tcos=.33/.57,tsin=Math.sqrt(1-tcos*tcos),f5T1=[.4+.33*tcos,.5-.33*tsin],f5T2=[.4+.33*tcos,.5+.33*tsin];
+const FORMS=[
+ [{l:[[.02,.3],[.98,.3]]},{l:[[.02,.7],[.98,.7]]},{l:[[.33,0],[.67,1]]}],
+ [{l:[[.5,.05],[.05,.92],[.95,.92]],close:true}],
+ [{l:PE,close:true},{l:[PE[0],PE[2]]},{l:[PE[0],PE[3]]}],
+ [{c:[.5,.5,.46]},{l:[[.135,.78],[.865,.78]]},{l:[[.5,.5],[.5,.78]]}],
+ [{c:[.5,.5,.46]},{l:[f4A,[.5,.04],f4B]},{l:[f4A,[.5,.5],f4B]}],
+ [{c:[.4,.5,.33]},{l:[f5T1,[.97,.5],f5T2]}]
+];
+const hyp=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+function sLen(s){if(s.c)return 2*Math.PI*s.c[2];let L=0;for(let i=1;i<s.l.length;i++)L+=hyp(s.l[i-1],s.l[i]);if(s.close)L+=hyp(s.l[s.l.length-1],s.l[0]);return L}
+function sPt(s,d){
+  if(s.c){const a=d/s.c[2]-Math.PI/2;return[s.c[0]+s.c[2]*Math.cos(a),s.c[1]+s.c[2]*Math.sin(a)]}
+  const p=s.l.slice();if(s.close)p.push(p[0]);
+  for(let i=1;i<p.length;i++){const L=hyp(p[i-1],p[i]);if(d<=L||i===p.length-1){const u=Math.min(1,d/L);return[p[i-1][0]+(p[i][0]-p[i-1][0])*u,p[i-1][1]+(p[i][1]-p[i-1][1])*u]}d-=L}
+  return p[0];
+}
+function sample(f,N){
+  const S=FORMS[f],lens=S.map(sLen),tot=lens.reduce((a,b)=>a+b,0),out=[];
+  for(let k=0;k<N;k++){let d=(k+.5)*tot/N;for(let j=0;j<S.length;j++){if(d<=lens[j]||j===S.length-1){out.push(sPt(S[j],Math.min(d,lens[j])));break}d-=lens[j]}}
+  return out;
+}
+
+/* ---------- 狀態 ---------- */
+const P=n=>n.toFixed(1);
+function wedge(cx,cy,r,a0,a1){
+  const A=a0*Math.PI/180,B=a1*Math.PI/180;
+  return `M${P(cx)} ${P(cy)}L${P(cx+r*Math.cos(A))} ${P(cy+r*Math.sin(A))}A${r} ${r} 0 ${(a1-a0)>180?1:0} 1 ${P(cx+r*Math.cos(B))} ${P(cy+r*Math.sin(B))}Z`;
+}
+function wd(s,cls,cx,cy,r,a0,a1,lab){
+  let o=`<path data-s="${s}" class="wg ${cls}" d="${wedge(cx,cy,r,a0,a1)}"/>`;
+  if(lab){const m=(a0+a1)/2*Math.PI/180,lr=r+10;o+=`<text data-s="${s}" class="lbl sm" x="${P(cx+lr*Math.cos(m))}" y="${P(cy+lr*Math.sin(m))}" text-anchor="middle" dominant-baseline="central">${lab}</text>`}
+  return o;
+}
+const ln=(s,x1,y1,x2,y2,c='')=>`<line data-s="${s}" class="ln ${c}" x1="${P(x1)}" y1="${P(y1)}" x2="${P(x2)}" y2="${P(y2)}"/>`;
+const pt=(s,p,l,dx=0,dy=0)=>`<circle data-s="${s}" class="dot" cx="${P(p[0])}" cy="${P(p[1])}" r="2.6"/>`+(l?`<text data-s="${s}" class="lbl" x="${P(p[0]+dx)}" y="${P(p[1]+dy)}" text-anchor="middle" dominant-baseline="central">${l}</text>`:'');
+const tx=(s,x,y,t,c='')=>`<text data-s="${s}" class="lbl ${c}" x="${P(x)}" y="${P(y)}" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+const ra=(s,v,a1,a2,z=9)=>{const A=a1*Math.PI/180,B=a2*Math.PI/180,u=[Math.cos(A),Math.sin(A)],w=[Math.cos(B),Math.sin(B)];
+  return `<path data-s="${s}" class="ln thin" d="M${P(v[0]+z*u[0])} ${P(v[1]+z*u[1])}L${P(v[0]+z*(u[0]+w[0]))} ${P(v[1]+z*(u[1]+w[1]))}L${P(v[0]+z*w[0])} ${P(v[1]+z*w[1])}"/>`};
+const poly=(s,pts,c)=>`<polygon data-s="${s}" class="${c}" points="${pts.map(p=>P(p[0])+','+P(p[1])).join(' ')}"/>`;
+const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+const C_=t=>`<code>${t}</code>`;
+
+function proof0(){
+  const x1=112,y1=12,dx=78,dy=180,th=Math.atan2(dy,dx)*180/Math.PI;
+  const P1=[x1+dx*48/dy,60],P2=[x1+dx*128/dy,140];
+  const svg=ln(0,15,60,285,60)+ln(0,15,140,285,140)+ln(0,x1,y1,x1+dx,y1+dy)+
+   `<path data-s="0" class="ln thin" d="M264 54l6 6-6 6M264 134l6 6-6 6"/>`+tx(0,290,48,'L₁')+tx(0,290,128,'L₂')+
+   pt(0,P1)+pt(0,P2)+
+   wd(1,'w1',P1[0],P1[1],24,0,th,'p')+wd(1,'w1',P2[0],P2[1],24,0,th,'q')+
+   wd(2,'w2',P2[0],P2[1],24,180,180+th,'r')+
+   wd(3,'w3',P1[0],P1[1],30,0,th)+wd(3,'w3',P2[0],P2[1],30,180,180+th)+tx(3,150,208,'p = r（內錯角）','big');
+  return{svg,steps:[
+   `兩條平行線 L₁ // L₂ 被一條截線所截。想證明：內錯角 p = r。`,
+   `p 同 q 係同位角，因為 L₁ // L₂，所以 p = q。${C_('corr. ∠s, L₁ // L₂')}`,
+   `q 同 r 係兩條相交直線形成嘅對頂角，所以 q = r。${C_('vert. opp. ∠s')}`,
+   `p = q 而 q = r，所以 p = r，即內錯角相等。${C_('alt. ∠s, L₁ // L₂')} 反過來，如果 p = r，就可以證明 L₁ // L₂。`]};
+}
+function proof1(){
+  const A=[150,48],B=[52,162],Cc=[252,162];
+  const aAB=ang(A,B),aAC=ang(A,Cc),aBA=ang(B,A),aCA=ang(Cc,A)+360;
+  const svg=poly(0,[A,B,Cc],'ln')+
+   wd(0,'w3',A[0],A[1],24,aAC,aAB,'A')+wd(0,'w1',B[0],B[1],26,aBA,0,'B')+wd(0,'w2',Cc[0],Cc[1],26,180,aCA,'C')+
+   pt(0,A,'A',0,-13)+pt(0,B,'B',-12,8)+pt(0,Cc,'C',12,8)+
+   ln(1,15,48,285,48,'dash')+tx(1,12,38,'D')+tx(1,288,38,'E')+
+   wd(2,'w1',A[0],A[1],32,aAB,180,'B')+wd(3,'w2',A[0],A[1],32,0,aAC,'C')+
+   `<path data-s="4" class="ln dash thin" d="M${P(A[0]-48)} ${A[1]}A48 48 0 0 1 ${P(A[0]+48)} ${A[1]}"/>`+tx(4,150,200,'B + A + C = 180°','big');
+  return{svg,steps:[
+   `三角形 ABC。想證明 ∠A + ∠B + ∠C = 180°。`,
+   `過 A 畫一條平行於 BC 嘅直線 DE。`,
+   `∠DAB = ∠B，因為 DE // BC。${C_('alt. ∠s, DE // BC')}`,
+   `∠EAC = ∠C，因為 DE // BC。${C_('alt. ∠s, DE // BC')}`,
+   `D、A、E 喺同一條直線上，所以 ∠DAB + ∠A + ∠EAC = 180°。${C_('adj. ∠s on st. line')} 換返成 ∠B + ∠A + ∠C = 180°，即係 ${C_('∠ sum of Δ')}。`]};
+}
+function proof2(){
+  const cx=150,cy=108,R=82,V=[];
+  for(let k=0;k<5;k++){const a=(-90+72*k)*Math.PI/180;V.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}
+  const nm='ABCDE',off=[[0,-13],[14,-2],[10,11],[-10,11],[-14,-2]];
+  let lab='';V.forEach((v,i)=>{lab+=pt(0,v,nm[i],off[i][0],off[i][1])});
+  const svg=poly(0,V,'ln nf')+lab+ln(1,V[0][0],V[0][1],V[2][0],V[2][1],'dash')+ln(1,V[0][0],V[0][1],V[3][0],V[3][1],'dash')+
+   poly(2,[V[0],V[1],V[2]],'f1')+poly(2,[V[0],V[2],V[3]],'f2')+poly(2,[V[0],V[3],V[4]],'f3')+
+   tx(3,150,200,'3 × 180° = 540°','big');
+  return{svg,steps:[
+   `五邊形 ABCDE（n = 5）。想知道佢嘅內角和。`,
+   `由頂點 A 向 C、D 畫對角線。`,
+   `五邊形被分成 3 個三角形，即 n − 2 = 3 個。`,
+   `每個三角形內角和係 180°（${C_('∠ sum of Δ')}），所以五邊形內角和 = 3 × 180° = 540°。一般 n 邊形：(n − 2) × 180°。${C_('∠ sum of polygon')}`,
+   `每個頂點嘅內角同外角加埋係 180°，n 個頂點合共 n × 180°。減走內角和 (n − 2) × 180°，外角和 = 360°。${C_('ext. ∠s sum of polygon')}`]};
+}
+function proof3(){
+  const O=[150,100],A=[90,145],B=[210,145],M=[150,145];
+  const svg=`<circle data-s="0" class="ln" cx="150" cy="100" r="75"/>`+ln(0,A[0],A[1],B[0],B[1])+
+   pt(0,O,'O',-11,-9)+pt(0,A,'A',-12,8)+pt(0,B,'B',12,8)+
+   ln(1,O[0],O[1],M[0],M[1])+pt(1,M,'M',0,14)+ra(1,M,-90,0,9)+
+   ln(2,O[0],O[1],A[0],A[1])+ln(2,O[0],O[1],B[0],B[1])+
+   poly(3,[O,M,A],'f1')+poly(3,[O,M,B],'f2')+tx(4,150,200,'AM = MB','big');
+  return{svg,steps:[
+   `圓心 O，弦 AB。想證明：由 O 向 AB 畫嘅垂線 OM 會平分 AB，即 AM = MB。`,
+   `畫 OM ⊥ AB，M 喺 AB 上。`,
+   `連接 OA、OB。OA = OB，因為兩者都係半徑。${C_('radii')}`,
+   `喺 △OMA 同 △OMB 中：∠OMA = ∠OMB = 90°；OA = OB（radii）；OM = OM（公共邊）。所以 △OMA ≅ △OMB。${C_('RHS')}`,
+   `所以 AM = MB。${C_('corr. sides, ≅Δ')} 即係圓心至弦嘅垂線平分弦。`]};
+}
+function proof4(){
+  const O=[150,105],Pp=[150,25],A=[150+80*Math.cos(Math.PI*5/6),105+80*Math.sin(Math.PI*5/6)],B=[150+80*Math.cos(Math.PI/6),105+80*Math.sin(Math.PI/6)],Q=[150,185];
+  const svg=`<circle data-s="0" class="ln" cx="150" cy="105" r="80"/>`+
+   ln(0,Pp[0],Pp[1],A[0],A[1])+ln(0,Pp[0],Pp[1],B[0],B[1])+ln(0,O[0],O[1],A[0],A[1])+ln(0,O[0],O[1],B[0],B[1])+
+   pt(0,Pp,'P',0,-11)+pt(0,A,'A',-12,6)+pt(0,B,'B',12,6)+pt(0,O,'O',-11,-8)+
+   wd(0,'w3',Pp[0],Pp[1],26,60,120)+wd(0,'w3',O[0],O[1],24,30,150)+
+   ln(1,Pp[0],Pp[1],Q[0],Q[1],'dash')+pt(1,Q,'Q',0,12)+wd(1,'w1',Pp[0],Pp[1],38,90,120,'x')+wd(1,'w2',Pp[0],Pp[1],38,60,90,'y')+
+   wd(2,'w1',A[0],A[1],26,-60,-30,'x')+wd(2,'w1',O[0],O[1],30,90,150,'2x')+
+   wd(3,'w2',B[0],B[1],26,-150,-120,'y')+wd(3,'w2',O[0],O[1],30,30,90,'2y')+
+   tx(4,150,212,'∠AOB = 2∠APB','big');
+  return{svg,steps:[
+   `O 係圓心。弧 AB 所對嘅圓心角係 ∠AOB，圓周角係 ∠APB。想證明 ∠AOB = 2∠APB。`,
+   `連接 PO 並延長，交圓於 Q。設 ∠APO = x，∠BPO = y。`,
+   `OA = OP（radii），所以 ∠OAP = x。${C_('base ∠s, isos. Δ')} ∠AOQ 係 △AOP 嘅外角，所以 ∠AOQ = x + x = 2x。${C_('ext. ∠ of Δ')}`,
+   `同理 OB = OP，所以 ∠OBP = y，而 ∠BOQ = 2y。`,
+   `∠AOB = ∠AOQ + ∠BOQ = 2x + 2y = 2(x + y) = 2∠APB。${C_('∠ at centre twice ∠ at circumference')}（呢個係 O 喺 ∠APB 入面嘅情況，其他位置嘅證法類似。）`]};
+}
+function proof5(){
+  const O=[95,110],Pp=[255,110],r=55,th=Math.acos(r/160),T1=[O[0]+r*Math.cos(th),O[1]-r*Math.sin(th)],T2=[O[0]+r*Math.cos(th),O[1]+r*Math.sin(th)];
+  let aP1=ang(Pp,T1),aP2=ang(Pp,T2);if(aP1<0)aP1+=360;if(aP2<0)aP2+=360;
+  const svg=`<circle data-s="0" class="ln" cx="95" cy="110" r="55"/>`+
+   ln(0,Pp[0],Pp[1],T1[0],T1[1])+ln(0,Pp[0],Pp[1],T2[0],T2[1])+
+   pt(0,O,'O',-11,6)+pt(0,Pp,'P',12,0)+pt(0,T1,'T₁',6,-13)+pt(0,T2,'T₂',6,13)+
+   ln(1,O[0],O[1],T1[0],T1[1])+ln(1,O[0],O[1],T2[0],T2[1])+ln(1,O[0],O[1],Pp[0],Pp[1],'dash')+
+   ra(1,T1,ang(T1,O),ang(T1,Pp),9)+ra(1,T2,ang(T2,O),ang(T2,Pp),9)+
+   poly(2,[O,T1,Pp],'f1')+poly(2,[O,T2,Pp],'f2')+
+   wd(3,'w3',Pp[0],Pp[1],34,180,aP1)+wd(3,'w3',Pp[0],Pp[1],34,aP2,180)+tx(3,175,202,'PT₁ = PT₂','big');
+  return{svg,steps:[
+   `PT₁、PT₂ 係由圓外一點 P 畫向圓嘅兩條切線。想證明 PT₁ = PT₂。`,
+   `連接 OT₁、OT₂、OP。切線垂直於半徑，所以 ∠OT₁P = ∠OT₂P = 90°。${C_('tangent ⊥ radius')}`,
+   `喺 △OT₁P 同 △OT₂P 中：∠OT₁P = ∠OT₂P = 90°；OT₁ = OT₂（radii）；OP = OP（公共邊）。所以 △OT₁P ≅ △OT₂P。${C_('RHS')}`,
+   `所以 PT₁ = PT₂，而且 ∠OPT₁ = ∠OPT₂，即 OP 平分兩條切線之間嘅角。${C_('corr. sides / corr. ∠s, ≅Δ')}`]};
+}
+const PROOFS=[proof0,proof1,proof2,proof3,proof4,proof5];
+return{FORMS:FORMS,sample:sample,PROOFS:PROOFS}})();
+/* ---- item constructors (unit coordinates, scaled by k at render) ---- */
+function L(x1,y1,x2,y2,c,w,d){return{t:'l',x1:x1,y1:y1,x2:x2,y2:y2,c:c||'ink',w:w||1,d:d}}
+function C(x,y,r,a0,a1,c,w,d){return{t:'c',x:x,y:y,r:r,a0:a0==null?0:a0,a1:a1==null?TAU:a1,c:c||'ink',w:w||1,d:d}}
+function Wd(x,y,r,a0,a1,c){return{t:'w',x:x,y:y,r:r,a0:a0,a1:a1,c:c}}
+function Sec(x,y,r,aA,aB,c){var d=norm(aB-aA);return d>=0?Wd(x,y,r,aA,aA+d,c):Wd(x,y,r,aA+d,aA,c)}
+function P(x,y,c,r){return{t:'p',x:x,y:y,c:c||'ink',r:r||.05}}
+function R(vx,vy,a,b,s,c){var ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+  return{t:'pl',pts:[[vx+s*ca,vy+s*sa],[vx+s*(ca+cb),vy+s*(sa+sb)],[vx+s*cb,vy+s*sb]],c:c||'red',w:.8}}
+function F(pts,c){return{t:'f',pts:pts,c:c}}
+function T(x,y,s,c,tx){return{t:'t',x:x,y:y,s:s,c:c||'red',tx:tx||'x'}}
+function ang(x1,y1,x2,y2){return Math.atan2(y2-y1,x2-x1)}
+function deg(a){return Math.round(a/D)}
+
+/* ---- the reasons. u in [0,1] drives the lines. wt = own stroke weight (aesthetic). ---- */
+var FIGS={
+vopp:{kind:'sky',name:'對頂角相等',ab:'vert. opp. ∠s',wt:8,hw:1.25,
+  tx:'兩條直線相交，對頂嘅兩個角永遠相等。轉動其中一條線，x 同 y 一齊變大、一齊變細。',vr:'變量：直線嘅傾角',
+  geo:function(u){var a1=-12*D,th=(28+104*u)*D,a2=a1+th,r=.4,it=[],m=1.25;
+    it.push(Wd(0,0,r,a1,a2,'red'),Wd(0,0,r,a1+Math.PI,a2+Math.PI,'red'),Wd(0,0,r*.75,a2,a1+Math.PI,'yel'),Wd(0,0,r*.75,a2+Math.PI,a1+TAU,'yel'));
+    it.push(L(-m*Math.cos(a1),-m*Math.sin(a1),m*Math.cos(a1),m*Math.sin(a1)),L(-m*Math.cos(a2),-m*Math.sin(a2),m*Math.cos(a2),m*Math.sin(a2)),P(0,0));
+    var mid=(a1+a2)/2;it.push(T(.62*Math.cos(mid),.62*Math.sin(mid)+.07,.2,'red','x'));it.push(T(-.62*Math.cos(mid),-.62*Math.sin(mid)+.07,.2,'red','y'));
+    return{items:it,read:'x = y = '+deg(th)+'°'}}},
+adj:{kind:'sky',name:'直線上鄰角互補',ab:'adj. ∠s on st. line',wt:3,hw:1.25,
+  tx:'喺一條直線上嘅兩個鄰角，加埋係 180°。射線轉到邊，A 加 B 都唔變。',vr:'變量：射線嘅方向',
+  geo:function(u){var t=-(25+130*u)*D,it=[],m=1.25;
+    it.push(Wd(0,.35,.5,t,0,'red'),Wd(0,.35,.4,-Math.PI,t,'yel'));
+    it.push(L(-m,.35,m,.35),L(0,.35,1.1*Math.cos(t),.35+1.1*Math.sin(t)),P(0,.35));
+    it.push(T(.7,.2,.2,'red','x'),T(-.82,.2,.2,'yel','y'));
+    var A=Math.round(-t/D);return{items:it,read:A+'° + '+(180-A)+'° = 180°'}}},
+pt3:{kind:'sky',name:'周角',ab:'∠s at a pt.',wt:5,hw:1.2,
+  tx:'繞一點嘅所有角加埋係 360°。其中兩個角變大，餘下嗰個就要縮細。',vr:'變量：兩條射線嘅位置',
+  geo:function(u){var b0=-20*D,a=(64+50*u)*D,b=(120-40*u)*D,c=TAU-a-b,it=[],r=1.15;
+    it.push(Wd(0,0,.5,b0,b0+a,'red'),Wd(0,0,.4,b0+a,b0+a+b,'yel'),Wd(0,0,.32,b0+a+b,b0+TAU,'ink'));
+    [b0,b0+a,b0+a+b].forEach(function(t){it.push(L(0,0,r*Math.cos(t),r*Math.sin(t)))});it.push(P(0,0));
+    return{items:it,read:deg(a)+'° + '+deg(b)+'° + '+deg(c)+'° = 360°'}}},
+alt:{kind:'sky',name:'內錯角',ab:'alt. ∠s, AB // CD',wt:2.4,hw:1.3,
+  tx:'兩條平行線被一條線切過，內錯角相等。切線轉動，兩個角一齊轉，永遠一樣大。',vr:'變量：切線嘅傾角',
+  geo:function(u){var f=(48+84*u)*D,s=Math.sin(f),c=Math.cos(f),it=[],h=.5,t1=-h/s,t2=h/s;
+    var tx1=c*t1,ty1=-h,tx2=c*t2,ty2=h;
+    it.push(Wd(tx1,ty1,.36,f,Math.PI,'red'),Wd(tx2,ty2,.36,f+Math.PI,TAU,'red'));
+    it.push(L(-1.4,-h,1.4,-h),L(-1.4,h,1.4,h),L(tx1-.45*c,ty1-.45*s,tx2+.45*c,ty2+.45*s));
+    [-h,h].forEach(function(y){it.push({t:'pl',pts:[[1.08,y-.07],[1.18,y],[1.08,y+.07]],c:'ink',w:.8})});
+    it.push(P(tx1,ty1,'red'),P(tx2,ty2,'red'));
+    return{items:it,read:'x = y = '+deg(Math.PI-f)+'°'}}},
+corr:{kind:'sky',name:'同位角',ab:'corr. ∠s, AB // CD',wt:6,hw:1.3,
+  tx:'兩條平行線被一條線切過，同位角相等。切線轉到邊，兩個紅色角都跟住變。',vr:'變量：切線嘅傾角',
+  geo:function(u){var f=(48+84*u)*D,s=Math.sin(f),c=Math.cos(f),it=[],h=.5,t1=-h/s,t2=h/s;
+    var tx1=c*t1,tx2=c*t2;
+    it.push(Wd(tx1,-h,.36,f+Math.PI,TAU,'red'),Wd(tx2,h,.36,f+Math.PI,TAU,'red'));
+    it.push(L(-1.4,-h,1.4,-h),L(-1.4,h,1.4,h),L(tx1-.45*c,-h-.45*s,tx2+.45*c,h+.45*s));
+    [-h,h].forEach(function(y){it.push({t:'pl',pts:[[-1.08,y-.07],[-1.18,y],[-1.08,y+.07]],c:'ink',w:.8})});
+    it.push(P(tx1,-h,'red'),P(tx2,h,'red'));
+    return{items:it,read:'x = y = '+deg(Math.PI-f)+'°'}}},
+isos:{kind:'sky',name:'等腰三角形底角',ab:'base ∠s, isos. △',wt:4,hw:1.2,
+  tx:'等腰三角形嘅兩個底角相等。頂點喺中垂線上升降，兩個底角一齊變，但永遠一樣。',vr:'變量：頂點嘅高度',
+  geo:function(u){var h=.45+.8*u,Bx=-.95,Cx=.95,By=.55,Ay=By-h,it=[],ab=ang(Bx,By,0,Ay),ac=ang(Cx,By,0,Ay);
+    it.push(Wd(Bx,By,.4,ab,0,'red'),Wd(Cx,By,.4,-Math.PI,ac,'red'));
+    it.push(L(Bx,By,Cx,By),L(Bx,By,0,Ay),L(Cx,By,0,Ay),L(0,Ay,0,By,'mute',.45,1),P(0,Ay,'ink'));
+    [[Bx/2,(By+Ay)/2],[Cx/2,(By+Ay)/2]].forEach(function(p,i){var n=ang(0,Ay,i?Cx:Bx,By)+Math.PI/2;it.push(L(p[0]-.07*Math.cos(n),p[1]-.07*Math.sin(n),p[0]+.07*Math.cos(n),p[1]+.07*Math.sin(n),'yel',.8))});
+    return{items:it,read:'∠B = ∠C = '+deg(Math.atan2(h,.95))+'°'}}},
+semi:{kind:'ground',name:'半圓上嘅圓周角',ab:'∠ in semi-circle',wt:4.5,hw:1.2,bot:1,
+  tx:'直徑所對嘅圓周角係 90°。P 喺半圓上面行，線一直轉，直角一直都喺。',vr:'變量：P 喺圓周上嘅位置',
+  geo:function(u){var a=(.12+.76*u)*Math.PI,px=Math.cos(a),py=-Math.sin(a),it=[];
+    var ta=ang(px,py,-1,0),tb=ang(px,py,1,0);
+    it.push(Sec(px,py,.3,ta,tb,'red'));
+    it.push(C(0,0,1),L(-1,0,1,0),L(px,py,-1,0),L(px,py,1,0),R(px,py,ta,tb,.18,'red'),P(-1,0),P(1,0),P(px,py,'red',.06));
+    return{items:it,read:'∠APB = 90°'}}},
+centre:{kind:'ground',name:'圓心角係圓周角兩倍',ab:'∠ at centre twice ∠ at ⊙ce',wt:2.6,hw:1.05,bot:1,
+  tx:'同一條弧所對，圓心角係圓周角嘅兩倍。P 喺大弧上面行，兩個角都一動不動。',vr:'變量：P 喺圓周上嘅位置',
+  geo:function(u){var A=205*D,B=335*D,ax=Math.cos(A),ay=Math.sin(A),bx=Math.cos(B),by=Math.sin(B),p=(30+120*u)*D,px=Math.cos(p),py=Math.sin(p),it=[];
+    it.push(Sec(px,py,.34,ang(px,py,ax,ay),ang(px,py,bx,by),'red'),Wd(0,0,.3,A,B,'yel'));
+    it.push(C(0,0,1),L(0,0,ax,ay,'yel',.7),L(0,0,bx,by,'yel',.7),L(px,py,ax,ay),L(px,py,bx,by),P(0,0,'yel'),P(ax,ay),P(bx,by),P(px,py,'red',.06));
+    return{items:it,read:'140° = 2 × 70°'}}},
+segment:{kind:'ground',name:'同弧上嘅圓周角相等',ab:'∠s in the same segment',wt:6.5,hw:1.05,bot:1,
+  tx:'同一段弧所對嘅圓周角相等。P 同 Q 喺圓周上對向而行，兩個角永遠一樣大。',vr:'變量：P、Q 嘅位置',
+  geo:function(u){var A=205*D,B=335*D,ax=Math.cos(A),ay=Math.sin(A),bx=Math.cos(B),by=Math.sin(B),p=(25+60*u)*D,q=(155-60*u)*D,
+    px=Math.cos(p),py=Math.sin(p),qx=Math.cos(q),qy=Math.sin(q),it=[];
+    it.push(Sec(px,py,.34,ang(px,py,ax,ay),ang(px,py,bx,by),'red'),Sec(qx,qy,.28,ang(qx,qy,ax,ay),ang(qx,qy,bx,by),'yel'));
+    it.push(C(0,0,1),L(ax,ay,bx,by),L(px,py,ax,ay),L(px,py,bx,by),L(qx,qy,ax,ay,'ink',.55),L(qx,qy,bx,by,'ink',.55),P(ax,ay),P(bx,by),P(px,py,'red',.06),P(qx,qy,'yel',.06));
+    return{items:it,read:'∠P = ∠Q = 65°'}}},
+tangent:{kind:'ground',name:'切線垂直於半徑',ab:'tangent ⊥ radius',wt:3.6,hw:1.4,bot:1,
+  tx:'圓嘅切線同過切點嘅半徑垂直。切點喺圓周上掃，切線跟住轉，直角不變。',vr:'變量：切點嘅位置',
+  geo:function(u){var a=(200+140*u)*D,tx=Math.cos(a),ty=Math.sin(a),n=a+Math.PI/2,it=[],m=.95;
+    it.push(C(0,0,1),L(0,0,tx,ty,'red',1.1),L(tx-m*Math.cos(n),ty-m*Math.sin(n),tx+m*Math.cos(n),ty+m*Math.sin(n)),R(tx,ty,a+Math.PI,n,.16,'red'),P(0,0),P(tx,ty,'red',.06));
+    return{items:it,read:'OT ⊥ 切線　90°'}}},
+chordbis:{kind:'ground',name:'垂直弦嘅半徑平分弦',ab:'⊥ from centre bisects chord',wt:5.6,hw:1.05,bot:1,
+  tx:'由圓心作弦嘅垂線，會平分呢條弦。弦上落移動，AM 同 MB 都一樣長。',vr:'變量：弦嘅高度',
+  geo:function(u){var d=-.6+1.2*u,h=Math.sqrt(1-d*d),it=[];
+    it.push(C(0,0,1),L(-h,d,h,d),L(0,0,0,d,'red',1.1),R(0,d,-Math.PI/2*Math.sign(d||1),0,.16,'red'),P(0,0),P(-h,d),P(h,d),P(0,d,'red',.06));
+    [-h/2,h/2].forEach(function(x){it.push(L(x,d-.08,x,d+.08,'yel',.9))});
+    return{items:it,read:'AM = MB'}}},
+para:{kind:'ground',name:'平行四邊形對角相等',ab:'opp. ∠s of //gram',wt:7.5,hw:1.75,bot:.55,
+  tx:'平行四邊形嘅對角相等。上邊向右推，角度一路變，A 同 C 永遠一樣大。',vr:'變量：上邊嘅橫移',
+  geo:function(u){var s=.1+.9*u,Ax=-1,Ay=.5,Bx=.4,Cx=Bx+s,Dx=Ax+s,Ty=-.5,it=[];
+    var aD=ang(Ax,Ay,Dx,Ty),bC=ang(Bx,Ay,Cx,Ty),cB=ang(Cx,Ty,Bx,Ay),dA=ang(Dx,Ty,Ax,Ay);
+    it.push(Wd(Ax,Ay,.3,aD,0,'red'),Wd(Cx,Ty,.3,cB,Math.PI,'red'),Wd(Bx,Ay,.24,-Math.PI,bC,'yel'),Wd(Dx,Ty,.24,0,dA,'yel'));
+    it.push(L(Ax,Ay,Bx,Ay),L(Bx,Ay,Cx,Ty),L(Cx,Ty,Dx,Ty),L(Dx,Ty,Ax,Ay),P(Ax,Ay),P(Bx,Ay),P(Cx,Ty),P(Dx,Ty));
+    return{items:it,read:'∠A = ∠C = '+deg(Math.atan2(1,s))+'°'}}},
+samebase:{kind:'ground',name:'同底等高嘅三角形面積相等',ab:'same base, same height',wt:3,hw:1.75,bot:.55,
+  tx:'底相同、高相同，面積就相同。頂點沿住平行線滑，三角形變形，面積一直不變。',vr:'變量：頂點喺平行線上嘅位置',
+  geo:function(u){var x=-.9+1.8*u,it=[];
+    it.push(F([[-.6,.5],[.6,.5],[x,-.5]],'yel'));
+    it.push(L(-1.6,-.5,1.6,-.5,'mute',.5,1),L(x,-.5,x,.5,'yel',.6,1),L(-.6,.5,.6,.5),L(-.6,.5,x,-.5),L(.6,.5,x,-.5),P(-.6,.5),P(.6,.5),P(x,-.5,'red',.06));
+    return{items:it,read:'底同高不變 → 面積不變'}}},
+midpt:{kind:'ground',name:'中點定理',ab:'mid-pt theorem',wt:2.2,hw:1.1,bot:.58,
+  tx:'三角形兩邊嘅中點相連，會平行於第三邊，長度係第三邊嘅一半。頂點橫移，呢個關係照樣成立。',vr:'變量：頂點 A 嘅位置',
+  geo:function(u){var Ax=-.6+1.0*u,Ay=-.6,Bx=-1,By=.55,Cx=1,it=[],dx=(Ax+Bx)/2,dy=(Ay+By)/2,ex=(Ax+Cx)/2;
+    it.push(L(Bx,By,Cx,By),L(Bx,By,Ax,Ay),L(Cx,By,Ax,Ay),L(dx,dy,ex,dy,'red',1.5),P(Ax,Ay),P(Bx,By),P(Cx,By),P(dx,dy,'red',.06),P(ex,dy,'red',.06));
+    return{items:it,read:'DE = ½BC，DE // BC'}}}
+};
+/* ---- more reasons: helper + geometry ---- */
+function tk(x,y,a,n,c){var r=[],g=.06;for(var i=0;i<n;i++){var o=(i-(n-1)/2)*g*2,px=x+o*Math.cos(a),py=y+o*Math.sin(a),nx=Math.cos(a+Math.PI/2)*.07,ny=Math.sin(a+Math.PI/2)*.07;r.push(L(px-nx,py-ny,px+nx,py+ny,c||'yel',.9))}return r}
+function rs(arr,it){arr.forEach(function(x){it.push(x)})}
+function circ(deg){return[Math.cos(deg*D),Math.sin(deg*D)]}
+function pgon(u){var V=[];for(var k=0;k<5;k++){var a=(-90+72*k+14*Math.sin(TAU*u+k*1.7))*D,r=.85+.06*Math.cos(TAU*u+k*2.3);V.push([r*Math.cos(a),r*Math.sin(a)+.05])}return V}
+function chordG(u,mode){var d=-.6+1.2*u,h=Math.sqrt(1-d*d),it=[];
+  if(mode==='bis'||mode==='mid'||mode==='thru'){
+    it.push(C(0,0,1),L(-h,d,h,d),P(0,0),P(-h,d),P(h,d),P(0,d,'red',.06));
+    if(mode==='thru'){it.push(L(0,-1.12,0,1.12,'red',.9,1))}else{it.push(L(0,0,0,d,'red',1.1))}
+    it.push(R(0,d,-Math.PI/2*Math.sign(d||1),0,.16,'red'));
+    [-h/2,h/2].forEach(function(x){it.push(L(x,d-.08,x,d+.08,'yel',.9))});
+    return{items:it,read:mode==='bis'?'AM = MB':mode==='mid'?'OM ⊥ AB':'垂直平分線經過 O'}}
+  var e=.2+.55*u,q=Math.sqrt(1-e*e);it.push(C(0,0,1),P(0,0));
+  it.push(L(-q,-e,q,-e),L(0,0,0,-e,'red',1),R(0,-e,Math.PI/2,0,.14,'red'));
+  if(mode==='eqdist'){it.push(L(e,-q,e,q),L(0,0,e,0,'red',1),R(e,0,Math.PI,-Math.PI/2,.14,'red'))}
+  else{it.push(L(-q,e,q,e),L(0,0,0,e,'red',1),R(0,e,-Math.PI/2,0,.14,'red'))}
+  it.push(tk(0,-e,0,1,'yel')[0]);
+  return{items:it,read:mode==='eqdist'?'AB = CD → OM = ON':'OM = ON → AB = CD'}}
+function cycG(u,ext){var A=circ(215),B=circ(300+30*u),Cc=circ(20),Dd=circ(130-30*u),it=[],aA=95-30*u,aC=85+30*u;
+  it.push(C(0,0,1));
+  if(ext){var vx=Cc[0]-B[0],vy=Cc[1]-B[1],l=Math.hypot(vx,vy),E=[Cc[0]+.4*vx/l,Cc[1]+.4*vy/l];
+    it.push(Sec(Cc[0],Cc[1],.28,ang(B[0],B[1],Cc[0],Cc[1]),ang(Cc[0],Cc[1],Dd[0],Dd[1]),'red'),Sec(A[0],A[1],.3,ang(A[0],A[1],B[0],B[1]),ang(A[0],A[1],Dd[0],Dd[1]),'red'),L(Cc[0],Cc[1],E[0],E[1],'red',.8,1))}
+  else{it.push(Sec(A[0],A[1],.3,ang(A[0],A[1],B[0],B[1]),ang(A[0],A[1],Dd[0],Dd[1]),'red'),Sec(Cc[0],Cc[1],.3,ang(Cc[0],Cc[1],B[0],B[1]),ang(Cc[0],Cc[1],Dd[0],Dd[1]),'yel'))}
+  [[A,B],[B,Cc],[Cc,Dd],[Dd,A]].forEach(function(s){it.push(L(s[0][0],s[0][1],s[1][0],s[1][1]))});
+  [A,B,Cc,Dd].forEach(function(p){it.push(P(p[0],p[1]))});
+  return{items:it,read:ext?'外角 = 對角 = '+Math.round(aA)+'°':Math.round(aA)+'° + '+Math.round(aC)+'° = 180°'}}
+function altG(u,conv){var T0=[0,1],al=(205+75*u)*D,A=[Math.cos(al),Math.sin(al)],Pp=circ(330),it=[],v=Math.abs(norm(ang(0,1,A[0],A[1])-Math.PI));
+  it.push(C(0,0,1),Sec(0,1,.36,Math.PI,ang(0,1,A[0],A[1]),'red'),Sec(Pp[0],Pp[1],.3,ang(Pp[0],Pp[1],0,1),ang(Pp[0],Pp[1],A[0],A[1]),'red'));
+  it.push(L(-1.3,1,1.3,1,conv?'red':'ink',conv?1.5:1),L(0,1,A[0],A[1]),L(Pp[0],Pp[1],0,1),L(Pp[0],Pp[1],A[0],A[1]),P(0,1,'red',.06),P(A[0],A[1]),P(Pp[0],Pp[1]));
+  return{items:it,read:conv?'角相等 → 直線係切線':'∠ = ∠ = '+deg(v)+'°'}}
+
+var G=[];
+G[5]=function(u){var f=(48+84*u)*D,s=Math.sin(f),c=Math.cos(f),it=[],h=.5,t1=-h/s,t2=h/s,tx1=c*t1,tx2=c*t2;
+  it.push(Wd(tx1,-h,.38,0,f,'red'),Wd(tx2,h,.34,f+Math.PI,TAU,'yel'));
+  it.push(L(-1.4,-h,1.4,-h),L(-1.4,h,1.4,h),L(tx1-.45*c,-h-.45*s,tx2+.45*c,h+.45*s));
+  [-h,h].forEach(function(y){it.push({t:'pl',pts:[[-1.08,y-.07],[-1.18,y],[-1.08,y+.07]],c:'ink',w:.8})});
+  it.push(P(tx1,-h,'red'),P(tx2,h,'yel'));
+  return{items:it,read:deg(f)+'° + '+deg(Math.PI-f)+'° = 180°'}};
+G[6]=function(u){var Bx=-1,Cx=1,By=.5,Ax=-.7+1.4*u,Ay=-.65,it=[],aB=ang(Bx,By,Ax,Ay),aC=ang(Cx,By,Ax,Ay),gB=-aB,gC=aC+Math.PI,gA=Math.PI-gB-gC;
+  it.push(Wd(Bx,By,.34,aB,0,'red'),Wd(Cx,By,.34,-Math.PI,aC,'yel'),Sec(Ax,Ay,.3,ang(Ax,Ay,Bx,By),ang(Ax,Ay,Cx,By),'ink'));
+  it.push(L(Bx,By,Cx,By),L(Bx,By,Ax,Ay),L(Cx,By,Ax,Ay),P(Ax,Ay),P(Bx,By),P(Cx,By));
+  return{items:it,read:deg(gA)+'° + '+deg(gB)+'° + '+deg(gC)+'° = 180°'}};
+G[7]=function(u){var Bx=-1,By=.5,Cx=.5,Dx=1.4,Ax=-.6+.9*u,Ay=-.6,it=[],aC=ang(Cx,By,Ax,Ay),aB=ang(Bx,By,Ax,Ay),gB=-aB,gC=aC+Math.PI,gA=Math.PI-gB-gC;
+  it.push(Wd(Cx,By,.4,aC,0,'red'),Wd(Bx,By,.3,aB,0,'yel'),Sec(Ax,Ay,.28,ang(Ax,Ay,Bx,By),ang(Ax,Ay,Cx,By),'yel'));
+  it.push(L(Bx,By,Dx,By),L(Bx,By,Ax,Ay),L(Cx,By,Ax,Ay),P(Ax,Ay),P(Bx,By),P(Cx,By));
+  return{items:it,read:'外角 '+deg(-aC)+'° = '+deg(gA)+'° + '+deg(gB)+'°'}};
+G[10]=function(u){var h=.5+.7*u,Cx=-.6,Cy=.5,Bx=.6,Ax=-.6,Ay=Cy-h,a=3,b=h/.4,c=Math.sqrt(a*a+b*b),it=[];
+  it.push(F([[Cx,Cy],[Bx,Cy],[Ax,Ay]],'yel'));
+  it.push(L(Cx,Cy,Bx,Cy),L(Cx,Cy,Ax,Ay),L(Ax,Ay,Bx,Cy,'red',1.4),R(Cx,Cy,0,-Math.PI/2,.16,'red'),P(Cx,Cy),P(Bx,Cy),P(Ax,Ay),
+    T(0,Cy-.1,.17,'ink','a'),T(Cx+.2,(Cy+Ay)/2,.17,'ink','b'),T((Ax+Bx)/2+.14,(Ay+Cy)/2-.06,.17,'red','c'));
+  return{items:it,read:'3² + '+b.toFixed(1)+'² = '+c.toFixed(1)+'²'}};
+G[11]=function(u){var dx=1.25+.55*u,A=[[-1.35,.5],[-.35,.5],[-.95,-.5]],B=A.map(function(p){return[p[0]+dx,p[1]]}),it=[];
+  it.push(F(A,'yel'),F(B,'yel'));
+  [A,B].forEach(function(t){it.push(L(t[0][0],t[0][1],t[1][0],t[1][1]),L(t[0][0],t[0][1],t[2][0],t[2][1]),L(t[1][0],t[1][1],t[2][0],t[2][1]),P(t[0][0],t[0][1]),P(t[1][0],t[1][1]),P(t[2][0],t[2][1]));
+    rs(tk((t[0][0]+t[1][0])/2,.5,0,1,'red'),it);rs(tk((t[0][0]+t[2][0])/2,(t[0][1]+t[2][1])/2,ang(t[0][0],t[0][1],t[2][0],t[2][1]),2,'red'),it);
+    rs(tk((t[1][0]+t[2][0])/2,(t[1][1]+t[2][1])/2,ang(t[1][0],t[1][1],t[2][0],t[2][1]),3,'red'),it)});
+  return{items:it,read:'△ABC ≅ △DEF'}};
+G[12]=function(u){var s=.5+.45*u,sh=-.22,it=[],aB=ang(-1.1,-.6,-1.5,.5),
+  tr=function(bx,sc){var B=[bx+sh,.5],Cc=[bx+1.6*sc+sh,.5],A=[bx+.4*sc+sh,.5-1.1*sc],a1=ang(B[0],B[1],A[0],A[1]),a2=ang(Cc[0],Cc[1],A[0],A[1]),r=Math.max(.16,.3*sc);
+    it.push(F([B,Cc,A],'yel'),Wd(B[0],B[1],r,a1,0,'red'),Wd(Cc[0],Cc[1],r,-Math.PI,a2,'yel'),L(B[0],B[1],Cc[0],Cc[1]),L(B[0],B[1],A[0],A[1]),L(Cc[0],Cc[1],A[0],A[1]),P(B[0],B[1]),P(Cc[0],Cc[1]),P(A[0],A[1]))};
+  tr(-1.5,1);tr(.4,s);return{items:it,read:'小 : 大 = '+s.toFixed(2)+' : 1'}};
+G[14]=function(u){var t=(25+40*u)*D,a=1.2*Math.cos(t),b=1.2*Math.sin(t),V=[[-a,0],[0,-b],[a,0],[0,b]],it=[];
+  for(var i=0;i<4;i++){var p=V[i],q=V[(i+1)%4];it.push(L(p[0],p[1],q[0],q[1]));rs(tk((p[0]+q[0])/2,(p[1]+q[1])/2,ang(p[0],p[1],q[0],q[1]),1,'yel'),it)}
+  it.push(L(-a,0,a,0,'red',.7,1),L(0,-b,0,b,'red',.7,1),R(0,0,0,-Math.PI/2,.14,'red'));V.forEach(function(p){it.push(P(p[0],p[1]))});
+  return{items:it,read:'四邊相等，對角線 ⊥'}};
+G[15]=function(u){var m=-.35+.7*u,w=.62,A=[0,-1],Cc=[0,.8],B=[-w,m],Dd=[w,m],it=[];
+  it.push(L(A[0],A[1],B[0],B[1]),L(A[0],A[1],Dd[0],Dd[1]),L(Cc[0],Cc[1],B[0],B[1]),L(Cc[0],Cc[1],Dd[0],Dd[1]),L(0,-1,0,.8,'mute',.5,1),L(-w,m,w,m,'red',1.1),R(0,m,Math.PI,-Math.PI/2,.12,'red'));
+  rs(tk(-w/2,(A[1]+m)/2,ang(A[0],A[1],B[0],B[1]),1),it);rs(tk(w/2,(A[1]+m)/2,ang(A[0],A[1],Dd[0],Dd[1]),1),it);
+  rs(tk(-w/2,(Cc[1]+m)/2,ang(Cc[0],Cc[1],B[0],B[1]),2),it);rs(tk(w/2,(Cc[1]+m)/2,ang(Cc[0],Cc[1],Dd[0],Dd[1]),2),it);
+  [A,B,Cc,Dd].forEach(function(p){it.push(P(p[0],p[1]))});return{items:it,read:'AB = AD，CB = CD'}};
+G[16]=function(u){var a=-.85+.6*u,A=[-1.1,.5],B=[1.1,.5],Cc=[.55,-.5],Dd=[a,-.5],aD=ang(A[0],A[1],Dd[0],Dd[1]),it=[];
+  it.push(Wd(A[0],A[1],.32,aD,0,'red'),Wd(Dd[0],Dd[1],.28,0,ang(Dd[0],Dd[1],A[0],A[1]),'yel'));
+  it.push(L(A[0],A[1],B[0],B[1]),L(B[0],B[1],Cc[0],Cc[1]),L(Cc[0],Cc[1],Dd[0],Dd[1]),L(Dd[0],Dd[1],A[0],A[1]),P(A[0],A[1]),P(B[0],B[1]),P(Cc[0],Cc[1]),P(Dd[0],Dd[1]));
+  [-.5,.5].forEach(function(y){it.push({t:'pl',pts:[[.15,y-.07],[.25,y],[.15,y+.07]],c:'ink',w:.8})});
+  var gA=-aD;return{items:it,read:'∠A + ∠D = '+deg(gA)+'° + '+deg(Math.PI-gA)+'° = 180°'}};
+G[17]=function(u){var V=pgon(u),it=[];
+  it.push(F([V[0],V[1],V[2]],'red'),F([V[0],V[2],V[3]],'yel'),F([V[0],V[3],V[4]],'ink'));
+  for(var i=0;i<5;i++){var p=V[i],q=V[(i+1)%5];it.push(L(p[0],p[1],q[0],q[1]))}
+  it.push(L(V[0][0],V[0][1],V[2][0],V[2][1],'ink',.5,1),L(V[0][0],V[0][1],V[3][0],V[3][1],'ink',.5,1));V.forEach(function(p){it.push(P(p[0],p[1]))});
+  return{items:it,read:'3 × 180° = 540°'}};
+G[18]=function(u){var V=pgon(u),it=[],sum=0;
+  for(var i=0;i<5;i++){var p=V[i],pr=V[(i+4)%5],nx=V[(i+1)%5],din=ang(pr[0],pr[1],p[0],p[1]),dout=ang(p[0],p[1],nx[0],nx[1]),tn=norm(dout-din);sum+=tn;
+    it.push(Wd(p[0],p[1],.22,din,din+tn,'red'),L(p[0],p[1],p[0]+.3*Math.cos(din),p[1]+.3*Math.sin(din),'red',.6,1),L(p[0],p[1],nx[0],nx[1]))}
+  V.forEach(function(p){it.push(P(p[0],p[1]))});
+  return{items:it,read:'外角和 = '+deg(sum)+'°'}};
+G[19]=function(u){return chordG(u,'bis')};G[20]=function(u){return chordG(u,'mid')};G[21]=function(u){return chordG(u,'thru')};
+G[22]=function(u){return chordG(u,'eqdist')};G[23]=function(u){return chordG(u,'eqchord')};
+G[27]=function(u){return cycG(u,false)};G[28]=function(u){return cycG(u,true)};
+G[29]=function(u){var th=(30+130*u)*D,it=[],bx=Math.cos(-th),by=Math.sin(-th);
+  it.push(Wd(0,0,.38,-th,0,'yel'),C(0,0,1,0,TAU,'ink',.55),C(0,0,1,-th,0,'red',1.7),L(0,0,1,0),L(0,0,bx,by),P(0,0),P(1,0),P(bx,by,'red',.06));
+  return{items:it,read:'θ = '+deg(th)+'° → 弧 = '+(th/TAU).toFixed(2)+' 圓周'}};
+G[30]=function(u){var a=(-110+50*u)*D,t=50*D,it=[],p1=[Math.cos(a),Math.sin(a)],p2=[Math.cos(a+t),Math.sin(a+t)],p3=[Math.cos(a+Math.PI),Math.sin(a+Math.PI)],p4=[Math.cos(a+Math.PI+t),Math.sin(a+Math.PI+t)];
+  it.push(C(0,0,1,0,TAU,'ink',.55),C(0,0,1,a,a+t,'red',1.7),C(0,0,1,a+Math.PI,a+Math.PI+t,'yel',1.7),L(p1[0],p1[1],p2[0],p2[1]),L(p3[0],p3[1],p4[0],p4[1]));
+  rs(tk((p1[0]+p2[0])/2,(p1[1]+p2[1])/2,ang(p1[0],p1[1],p2[0],p2[1]),1,'red'),it);rs(tk((p3[0]+p4[0])/2,(p3[1]+p4[1])/2,ang(p3[0],p3[1],p4[0],p4[1]),1,'red'),it);
+  [p1,p2,p3,p4].forEach(function(p){it.push(P(p[0],p[1]))});it.push(P(0,0));return{items:it,read:'弧相等 → 弦相等'}};
+G[32]=function(u){var O=[-.7,0],r=.75,Px=.65+.8*u,d=Px-O[0],al=Math.acos(r/d),T1=[O[0]+r*Math.cos(al),-r*Math.sin(al)],T2=[O[0]+r*Math.cos(al),r*Math.sin(al)],it=[];
+  it.push(C(O[0],0,r),L(Px,0,T1[0],T1[1]),L(Px,0,T2[0],T2[1]),L(O[0],0,T1[0],T1[1],'yel',.7),L(O[0],0,T2[0],T2[1],'yel',.7),L(O[0],0,Px,0,'mute',.5,1),
+    R(T1[0],T1[1],ang(T1[0],T1[1],O[0],0),ang(T1[0],T1[1],Px,0),.12,'red'),R(T2[0],T2[1],ang(T2[0],T2[1],O[0],0),ang(T2[0],T2[1],Px,0),.12,'red'),P(O[0],0),P(Px,0),P(T1[0],T1[1],'red',.05),P(T2[0],T2[1],'red',.05));
+  rs(tk((Px+T1[0])/2,T1[1]/2,ang(Px,0,T1[0],T1[1]),1,'red'),it);rs(tk((Px+T2[0])/2,T2[1]/2,ang(Px,0,T2[0],T2[1]),1,'red'),it);
+  return{items:it,read:'PT₁ = PT₂'}};
+G[33]=function(u){return altG(u,false)};G[34]=function(u){return altG(u,true)};
+/* ---- the 35 reasons: kind, motion, own stroke weight, size ---- */
+var NAMEIDX={adj:0,pt3:1,vopp:2,corr:3,alt:4,isos:8,midpt:9,para:13,centre:24,semi:25,segment:26,tangent:31};
+Object.keys(NAMEIDX).forEach(function(n){G[NAMEIDX[n]]=FIGS[n].geo});
+var TBL=[ /* idx,kind,mode,wt,hw,bot */
+[0,'sky','fly',3,1.25],[1,'sky','fly',5,1.2],[2,'sky','fly',8,1.25],[3,'sky','fly',6,1.3],[4,'sky','fly',2.4,1.3],[5,'sky','fly',7,1.3],
+[6,'sky','fly',3.5,1.2],[7,'sky','fly',5.5,1.45],[8,'sky','fly',4,1.2],[9,'g','slide',2.2,1.1,.58],[10,'g','slide',4.2,1.0,.55],
+[11,'g','slide',3,1.55,.55],[12,'g','slide',2.2,1.75,.55],[13,'g','slide',7.5,1.75,.55],[14,'g','slide',6,1.25,1.1],[15,'g','slide',5,.95,.8],
+[16,'g','slide',2.8,1.3,.55],[17,'sky','fly',6.5,1.0],[18,'sky','fly',2.6,1.2],
+[19,'g','sway',5.6,1.05,1],[20,'g','sway',3.2,1.05,1],[21,'g','sway',4.5,1.05,1.12],[22,'g','sway',6,1.05,1],[23,'g','sway',2.4,1.05,1],
+[24,'g','sway',2.6,1.05,1],[25,'g','sway',4.5,1.2,1],[26,'g','sway',6.5,1.05,1],[27,'g','sway',5,1.05,1],[28,'g','sway',3.4,1.25,1],[29,'g','sway',7,1.05,1],[30,'g','sway',3.8,1.05,1],
+[31,'g','slide',3.6,1.4,1],[32,'g','slide',4.4,1.55,.8],[33,'g','sway',5.6,1.3,1.05],[34,'g','sway',2.8,1.3,1.05]];
+var M=[];TBL.forEach(function(r){M[r[0]]={kind:r[1]==='sky'?'sky':'ground',mode:r[2],wt:r[3],hw:r[4],bot:r[5]||0,geo:G[r[0]],vr:'左右移動滑鼠，改變圖形'}});
+var RR=RAW.map(function(r,i){return{g:r[0],sym:r[1],zh:r[2],ab:r[3],tx:r[4],tp:r[5],i:i}});
+var GROUPS=[
+ {name:'直線與平行線',form:'平行線與截線',q:'點解內錯角相等？'},
+ {name:'三角形',form:'三角形',q:'點解三角形內角和係 180°？'},
+ {name:'四邊形與多邊形',form:'五邊形',q:'點解 n 邊形內角和係 (n − 2) × 180°？'},
+ {name:'圓：弦',form:'圓同弦',q:'點解圓心至弦嘅垂線會平分弦？'},
+ {name:'圓：角',form:'圓心角同圓周角',q:'點解圓心角係圓周角嘅兩倍？'},
+ {name:'圓：切線',form:'圓同兩條切線',q:'點解由圓外一點畫出嘅兩條切線等長？'}];
+var SKYIDX=[],GRIDX=[];M.forEach(function(m,i){(m.kind==='sky'?SKYIDX:GRIDX).push(i)});
+
+/* ---- scene ---- */
+var scene=[],pinned=null,hover=null,gf=-1,ge=0,gt=0,panelOpen=false,panelMode=null;
+function skyRange(){var top=Math.max(100,H*.14)+.9*k,bot=GY-2.2*k-.9*k;if(bot<top)bot=top+.4*k;return[top,bot]}
+function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  k=clamp(Math.min(W/13,H/9),42,92);GY=H-clamp(H*.21,156,200)}
+function mk(idx,x,y,sc,mode){var f=M[idx];return{idx:idx,f:f,sc:sc,k0:k*sc,k:k*sc,x:x,y:y,x0:x,y0:y,t:rnd(0,20),per:rnd(7,12),ph:rnd(0,TAU),born:rt+rnd(0,1.4),man:.5,pin:false,
+  mode:mode||f.mode,vx:(Math.random()<.5?-1:1)*rnd(18,60)*sc,ay:rnd(.25,.5),fy:rnd(7,12),py:rnd(0,TAU),lo:0,hi:0,mp:rnd(14,22),R:0,am:1,gu:null,gx:false,read:''}}
+function build(){
+  size();readCols();buildBg();scene=[];pinned=null;hover=null;hideTip();gf=-1;ge=0;gt=0;setBar();
+  var narrow=W<640,gap=12,padX=Math.max(16,W*.03),usable=W-2*padX,pool=shuffle(GRIDX.slice()),pick=[],sum=0,maxN=narrow?3:5,gsc={};
+  for(var i=0;i<pool.length&&pick.length<maxN;i++){var sc0=rnd(.74,.98),w=2*M[pool[i]].hw*k*sc0;if(sum+w+gap*pick.length<=usable){pick.push(pool[i]);gsc[pool[i]]=sc0;sum+=w}}
+  var slack=usable-sum,n=pick.length,ws=[],x=padX;for(i=0;i<=n;i++)ws.push(Math.random()+.25);
+  var wsum=ws.reduce(function(a,b){return a+b},0),minGap=Math.min(gap,slack/(n+1));
+  pick.forEach(function(idx,j){var f=M[idx],sc=gsc[idx],w=2*f.hw*k*sc,g=Math.max(minGap,slack*ws[j]/wsum);x+=g;scene.push(mk(idx,x+w/2,GY-(f.bot*k*sc+8),sc));x+=w});
+  var gs=scene.slice().sort(function(a,b){return a.x0-b.x0});
+  gs.forEach(function(o,j){var hw=o.f.hw*o.k,l=j?gs[j-1].x0+gs[j-1].f.hw*gs[j-1].k:0,r=j<gs.length-1?gs[j+1].x0-gs[j+1].f.hw*gs[j+1].k:W;
+    o.lo=j?(l+o.x0-hw)/2:Math.max(8,padX*.5);o.hi=j<gs.length-1?(r+o.x0+hw)/2:W-Math.max(8,padX*.5)});
+  var sr=skyRange(),sp=shuffle(SKYIDX.slice()),sn=narrow?4:8;
+  for(i=0;i<sn;i++)scene.push(mk(sp[i],rnd(padX,W-padX),rnd(sr[0],sr[1]),rnd(.6,1)));
+  scene.sort(function(a,b){return a.sc-b.sc});
+}
+function ensure(idx,gx){for(var i=0;i<scene.length;i++)if(scene[i].idx===idx)return scene[i];
+  var sr=skyRange(),o=mk(idx,rnd(W*.15,W*.85),rnd(sr[0],sr[1]),.9,'fly');o.gx=!!gx;o.born=rt;scene.push(o);return o}
+function uOf(o,t){return o.pin?o.man:.5+.5*Math.sin(TAU*t/o.per+o.ph)}
+function pos(o,t){
+  if(o.mode==='fly'){var span=W+3*o.k0,xx=((o.x0+o.vx*t+1.5*o.k0)%span+span)%span-1.5*o.k0;return[xx,o.y0+o.ay*o.k0*Math.sin(TAU*t/o.fy+o.py)]}
+  var w=2*o.f.hw*o.k0,A=Math.max(0,(o.hi-o.lo-w)/2*.96),mid=(o.lo+o.hi)/2;
+  A=o.mode==='sway'?Math.min(A,.22*o.k0):Math.min(A,2.4*o.k0);
+  var per=o.mode==='sway'?o.fy*.6:o.mp;return[mid+A*Math.sin(TAU*t/per+o.py),o.y0]}
+
+/* ---- render ---- */
+var PRI={f:0,w:1,l:2,c:2,pl:2,p:3,t:4};
+function strokeCol(c){return c==='mute'?col.ink:col[c]}
+function draw(o,items,alpha,p,ghost){
+  alpha*=o.am;var k=o.k,lw=Math.max(1.4,o.f.wt*k/70),n=items.length,x0=o.x,y0=o.y;
+  var idx=items.map(function(it,i){return{it:it,i:i}}).sort(function(a,b){return PRI[a.it.t]-PRI[b.it.t]||a.i-b.i});
+  cx.lineCap='round';cx.lineJoin='round';
+  idx.forEach(function(e){var it=e.it,q=clamp(p*1.5-e.i/n*.5,0,1);if(q<=0)return;
+    if(ghost&&(it.t==='w'||it.t==='p'||it.t==='t'||it.t==='f'||it.t==='pl'))return;
+    var a=alpha*(it.c==='mute'?.35:1);cx.globalAlpha=a;cx.setLineDash([]);
+    if(it.t==='l'){cx.strokeStyle=strokeCol(it.c);cx.lineWidth=lw*it.w;if(it.d)cx.setLineDash([lw*2.2,lw*3.2]);
+      cx.beginPath();cx.moveTo(x0+it.x1*k,y0+it.y1*k);cx.lineTo(x0+(it.x1+(it.x2-it.x1)*q)*k,y0+(it.y1+(it.y2-it.y1)*q)*k);cx.stroke()}
+    else if(it.t==='c'){cx.strokeStyle=strokeCol(it.c);cx.lineWidth=lw*it.w;cx.beginPath();cx.arc(x0+it.x*k,y0+it.y*k,it.r*k,it.a0,it.a0+(it.a1-it.a0)*q);cx.stroke()}
+    else if(it.t==='w'){cx.globalAlpha=a*q*(it.c==='ink'?.14:.34);cx.fillStyle=col[it.c];cx.beginPath();cx.moveTo(x0+it.x*k,y0+it.y*k);cx.arc(x0+it.x*k,y0+it.y*k,it.r*k,it.a0,it.a1);cx.closePath();cx.fill();
+      cx.globalAlpha=a*q;cx.strokeStyle=col[it.c];cx.lineWidth=lw*.7;cx.beginPath();cx.arc(x0+it.x*k,y0+it.y*k,it.r*k,it.a0,it.a1);cx.stroke()}
+    else if(it.t==='f'){cx.globalAlpha=a*q*.3;cx.fillStyle=col[it.c];cx.beginPath();it.pts.forEach(function(pt,j){j?cx.lineTo(x0+pt[0]*k,y0+pt[1]*k):cx.moveTo(x0+pt[0]*k,y0+pt[1]*k)});cx.closePath();cx.fill()}
+    else if(it.t==='pl'){cx.globalAlpha=a*q;cx.strokeStyle=strokeCol(it.c);cx.lineWidth=lw*it.w;cx.beginPath();it.pts.forEach(function(pt,j){j?cx.lineTo(x0+pt[0]*k,y0+pt[1]*k):cx.moveTo(x0+pt[0]*k,y0+pt[1]*k)});cx.stroke()}
+    else if(it.t==='p'){cx.globalAlpha=a*q;cx.fillStyle=col[it.c];cx.beginPath();cx.arc(x0+it.x*k,y0+it.y*k,Math.max(3,it.r*k*(it.c==='ink'?.8:1)+lw*.3),0,TAU);cx.fill()}
+    else if(it.t==='t'){cx.globalAlpha=a*q;cx.fillStyle=col[it.c];cx.font='italic 700 '+Math.round(it.s*k)+'px '+SERIF;cx.textAlign='center';cx.fillText(it.tx,x0+it.x*k,y0+it.y*k)}
+  });
+  cx.globalAlpha=1;cx.setLineDash([]);
+}
+var SERIF="'Noto Serif TC',serif";
+function readCols(){var s=getComputedStyle(document.documentElement);['ink','red','yel','paper'].forEach(function(n){col[n]=s.getPropertyValue('--'+n).trim()||col[n]});SERIF=s.getPropertyValue('--serif')||SERIF}
+function ground(){
+  cx.globalAlpha=1;cx.strokeStyle=col.ink;cx.lineCap='butt';cx.lineWidth=4;cx.beginPath();cx.moveTo(0,GY);cx.lineTo(W,GY);cx.stroke();
+  cx.lineWidth=1.5;cx.beginPath();for(var x=(W%40)/2;x<=W;x+=40){cx.moveTo(x,GY);cx.lineTo(x,GY+(Math.round(x/40)%5===0?16:9))}cx.stroke();
+}
+function box(){var off=(panelOpen&&W>=820)?390:0,top=96,bot=H-(W<640?230:230),S=Math.max(150,Math.min(W-off-32,bot-top,520));return{S:S,ox:(W-off)/2-S/2,oy:(top+bot)/2-S/2}}
+function drawForm(){
+  if(gf<0||ge<.02)return;var b=box();cx.save();cx.globalAlpha=.4*ge;cx.strokeStyle=col.ink;cx.lineWidth=2;cx.setLineDash([7,7]);
+  OLD.FORMS[gf].forEach(function(s){cx.beginPath();
+    if(s.c){cx.arc(b.ox+s.c[0]*b.S,b.oy+s.c[1]*b.S,s.c[2]*b.S,0,TAU)}
+    else{s.l.forEach(function(p,i){i?cx.lineTo(b.ox+p[0]*b.S,b.oy+p[1]*b.S):cx.moveTo(b.ox+p[0]*b.S,b.oy+p[1]*b.S)});if(s.close)cx.closePath()}
+    cx.stroke()});cx.restore();
+}
+/* ---- jungle layers: back trees, near trees, canopy, vines, grass (lines only, 3 colours) ---- */
+var bgc=null,colKey='';
+function hatchTri(b,x1,y1,x2,y2,x3,y3,gap,a){b.save();b.beginPath();b.moveTo(x1,y1);b.lineTo(x2,y2);b.lineTo(x3,y3);b.closePath();b.clip();
+  var minx=Math.min(x1,x2,x3),maxx=Math.max(x1,x2,x3),miny=Math.min(y1,y2,y3),maxy=Math.max(y1,y2,y3);
+  b.globalAlpha=a;b.strokeStyle=col.ink;b.lineWidth=1;b.beginPath();for(var d=minx-(maxy-miny);d<maxx;d+=gap){b.moveTo(d,maxy);b.lineTo(d+(maxy-miny),miny)}b.stroke();b.restore()}
+function pine(b,x,base,h,w,a,lw,dots){var tiers=3,th=h/tiers*1.25,cy=base-h*.12;
+  b.globalAlpha=a;b.strokeStyle=col.ink;b.lineWidth=lw;b.lineJoin='round';
+  b.beginPath();b.moveTo(x,base);b.lineTo(x,cy);b.stroke();
+  for(var i=0;i<tiers;i++){var tw=w*(1-i*.22),ty=cy-i*h/tiers*.78,tt=ty-th;
+    b.globalAlpha=a;b.beginPath();b.moveTo(x,tt);b.lineTo(x-tw/2,ty);b.lineTo(x+tw/2,ty);b.closePath();b.stroke();
+    hatchTri(b,x,tt,x-tw/2,ty,x+tw/2,ty,6,a*.55);
+    if(dots){b.globalAlpha=.7;b.fillStyle=col.red;[-1,1].forEach(function(sd){b.beginPath();b.arc(x+sd*tw/2,ty,2.4,0,TAU);b.fill()})}}}
+function buildBg(){
+  readCols();colKey=col.ink+col.red+col.yel+col.paper;
+  bgc=document.createElement('canvas');bgc.width=W*dpr;bgc.height=H*dpr;var b=bgc.getContext('2d');b.setTransform(dpr,0,0,dpr,0,0);
+  var x,i;
+  for(x=-k;x<W+k;x+=rnd(1.1,1.9)*k)pine(b,x,GY,rnd(2.6,4.4)*k,rnd(1.3,1.9)*k,.11,1,false);
+  for(x=-k*.5;x<W+k;x+=rnd(2.2,3.6)*k)pine(b,x,GY,rnd(3.2,5.2)*k,rnd(1.8,2.5)*k,.22,1.4,true);
+  /* canopy */
+  var cr=Math.max(.5*k,24);
+  for(x=-cr*.5,i=0;x<W+cr;x+=cr*rnd(1.0,1.5),i++){var r=cr*rnd(.85,1.25),cy0=cr*rnd(.05,.35)-cr*.55,t=i%4;
+    b.beginPath();b.arc(x,cy0,r,0,TAU);
+    if(t===0){b.globalAlpha=.5;b.fillStyle=col.yel;b.fill()}else if(t===2){b.globalAlpha=.4;b.fillStyle=col.red;b.fill()}
+    else{b.globalAlpha=1;b.save();b.clip();hatchRect(b,x-r,cy0-r,2*r,2*r,6,.2);b.restore();b.beginPath();b.arc(x,cy0,r,0,TAU)}
+    b.globalAlpha=.55;b.strokeStyle=col.ink;b.lineWidth=1.6;b.stroke()}
+  /* vines */
+  var vn=Math.max(2,Math.round(W/380));
+  for(var v=0;v<vn;v++){var vx=rnd(.06,.94)*W,vh=rnd(1.2,2.4)*k;
+    b.globalAlpha=.55;b.strokeStyle=col.ink;b.lineWidth=1.8;b.beginPath();b.moveTo(vx-4,0);b.lineTo(vx-4,vh);b.moveTo(vx+4,0);b.lineTo(vx+4,vh);b.stroke();
+    b.strokeStyle=col.red;b.lineWidth=1.3;b.beginPath();for(var y=cr*.7;y<vh;y+=12){b.moveTo(vx-4,y);b.lineTo(vx+4,y-5)}b.stroke();
+    b.globalAlpha=.8;b.fillStyle=col.red;b.beginPath();b.arc(vx-4,vh+4,4.5,0,TAU);b.fill();b.fillStyle=col.yel;b.beginPath();b.arc(vx+5,vh+4,4.5,0,TAU);b.fill();
+    b.fillStyle=col.yel;b.beginPath();b.moveTo(vx+4,vh*.45);b.lineTo(vx+4+16,vh*.45+6);b.lineTo(vx+4,vh*.45+14);b.closePath();b.fill()}
+  /* grass */
+  b.globalAlpha=.55;b.strokeStyle=col.ink;b.lineWidth=1.5;b.lineCap='round';b.beginPath();
+  for(x=0;x<W;x+=rnd(6,13)){var gh=rnd(6,15);b.moveTo(x,GY-2);b.lineTo(x-3,GY-gh);b.moveTo(x+2,GY-2);b.lineTo(x+4,GY-gh*.8)}b.stroke();
+  /* faint ripples under the ground */
+  b.globalAlpha=.12;b.lineWidth=1;b.beginPath();for(var yy=GY+26;yy<H-120;yy+=12){b.moveTo(0,yy);b.lineTo(W,yy)}b.stroke();
+  b.globalAlpha=1;
+}
+function hatchRect(b,x,y,w,h,gap,a){b.globalAlpha=a;b.strokeStyle=col.ink;b.lineWidth=1;b.beginPath();for(var d=x-h;d<x+w;d+=gap){b.moveTo(d,y+h);b.lineTo(d+h,y)}b.stroke();b.globalAlpha=1}
+function ease(e){return e*e*(3-2*e)}
+function frame(now){
+  var dt=Math.min(.05,(now-last)/1000||0);last=now;rt+=dt;
+  ge+=(gt-ge)*Math.min(1,dt*2.4);if(Math.abs(gt-ge)<.004)ge=gt;
+  if(gt===0&&ge===0&&gf>=0){gf=-1;scene=scene.filter(function(o){return!o.gx||o===pinned});scene.forEach(function(o){o.gu=null});setBar()}
+  if(gf>=0&&gt===1&&ge>.95)setBar();
+  readCols();if(col.ink+col.red+col.yel+col.paper!==colKey)buildBg();cx.clearRect(0,0,W,H);if(bgc)cx.drawImage(bgc,0,0,W,H);ground();drawForm();var b=box(),e=ease(ge);
+  scene.forEach(function(o){
+    var p=reduce?1:clamp((rt-o.born)/1.8,0,1);p=p*p*(3-2*p);
+    if(!paused&&!o.pin)o.t+=dt;
+    var pp=pos(o,o.t),mem=o.gu&&gf>=0;
+    if(mem){o.x=pp[0]+(b.ox+o.gu[0]*b.S-pp[0])*e;o.y=pp[1]+(b.oy+o.gu[1]*b.S-pp[1])*e;o.k=o.k0*(1-.5*e);o.am=1}
+    else{o.x=pp[0];o.y=pp[1];o.k=o.k0;o.am=gf>=0?1-.8*e:1}
+    o.R=(o.f.kind==='sky'?1.3:o.f.hw+.1)*o.k;
+    if(o.mode==='fly'&&p>=1&&!reduce&&!mem){cx.fillStyle=col.ink;for(var j=1;j<=16;j++){var q=pos(o,o.t-j*.28);cx.globalAlpha=.4*(1-j/17)*o.am;cx.beginPath();cx.arc(q[0],q[1],2,0,TAU);cx.fill()}cx.globalAlpha=1}
+    var u=uOf(o,o.t),g=o.f.geo(u);
+    if(!o.pin&&!reduce&&p>=1){[3,2,1].forEach(function(i){draw(o,o.f.geo(uOf(o,o.t-.16*i)).items,[0,.16,.10,.06][i],p,true)})}
+    draw(o,g.items,1,p,false);o.read=g.read;
+  });
+  if(hover||pinned)updateTip();
+  requestAnimationFrame(frame);
+}
+
+/* ---- tooltip ---- */
+function hideTip(){tip.classList.remove('on')}
+function updateTip(){
+  var o=pinned||hover;if(!o){hideTip();return}var r=RR[o.idx];
+  tN.textContent=r.zh;tA.textContent=r.ab;tR.textContent=o.read||'';
+  tip.classList.add('on');
+  var tw=tip.offsetWidth,th=tip.offsetHeight,x=clamp(o.x-tw/2,16,W-tw-16),y=o.y-o.R-th-10;
+  if(y<64)y=o.y+o.R+10;if(y+th>H-8)y=Math.max(64,o.y-th-8);
+  tip.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+}
+
+/* ---- gather ---- */
+function setBar(){return;var show=gf>=0&&gt===1&&ge>.9;bar.hidden=!show;if(gf>=0)$('bn').textContent=GROUPS[gf].form;
+  document.querySelectorAll('.chip').forEach(function(c,i){c.classList.toggle('on',i===gf&&gt===1)});$('bGather').textContent=gt===1?'散開':'聚集'}
+function startForm(g){
+  var mem=[];RR.forEach(function(r){if(r.g===g)mem.push(ensure(r.i,true))});
+  scene.forEach(function(o){o.gu=null});
+  var pts=OLD.sample(g,mem.length),b=box(),pool=mem.slice();
+  pts.forEach(function(p){var tx=b.ox+p[0]*b.S,ty=b.oy+p[1]*b.S,bi=0,bd=1e9;pool.forEach(function(o,i){var d=Math.hypot(o.x-tx,o.y-ty);if(d<bd){bd=d;bi=i}});var o=pool.splice(bi,1)[0];if(o)o.gu=p});
+  gf=g;gt=1;setBar();
+}
+function disperse(){if(gf<0)return;gt=0;bar.hidden=true;if(panelMode==='proof')closePanel();setBar()}
+
+/* ---- panel ---- */
+var panel=$('panel'),pbody=$('pbody');
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function showPanel(m){panelMode=m;panelOpen=true;panel.hidden=false;panel.scrollTop=0}
+function closePanel(){stopAuto();panelOpen=false;panelMode=null;panel.hidden=true;unpin();hideTip()}
+function openReason(o){
+  var r=RR[o.idx],G0=GROUPS[r.g];stopAuto();
+  pbody.innerHTML='<div class="tag">'+G0.name+'</div><h2>'+esc(r.zh)+'</h2><div class="ab"><span>答案寫法</span><code>'+esc(r.ab)+'</code></div><p>'+esc(r.tx)+'</p>'+
+   (r.tp?'<p class="tip"><b>注意</b>'+esc(r.tp)+'</p>':'')+'<p class="tip">圖形已經停低，左右移動滑鼠，睇角度點變。</p>';
+  showPanel('reason');
+}
+var pf=0,ps=0,pmax=0,auto=null;
+function stopAuto(){if(auto){clearInterval(auto);auto=null}var b=panel.querySelector('[data-act="play"]');if(b)b.textContent='自動播放'}
+function applyStep(){
+  panel.querySelectorAll('.dg [data-s]').forEach(function(e){var s=+e.dataset.s;e.classList.toggle('on',s<=ps);e.classList.toggle('hl',s===ps&&s>0)});
+  panel.querySelectorAll('.st li').forEach(function(li){var i=+li.dataset.i;li.hidden=i>ps;li.classList.toggle('cur',i===ps)});
+  var c=panel.querySelector('.cnt');if(c)c.textContent=(ps+1)+' / '+(pmax+1);
+  var p=panel.querySelector('[data-act="prev"]'),n=panel.querySelector('[data-act="next"]');if(p)p.disabled=ps===0;if(n)n.disabled=ps===pmax}
+function setStep(n){ps=Math.max(0,Math.min(pmax,n));applyStep()}
+function play(){stopAuto();if(ps>=pmax)setStep(0);var b=panel.querySelector('[data-act="play"]');if(b)b.textContent='暫停';auto=setInterval(function(){if(ps>=pmax){stopAuto();return}setStep(ps+1)},3300)}
+function openProof(f){
+  pf=f;var G0=GROUPS[f],d=OLD.PROOFS[f]();pmax=d.steps.length-1;ps=0;stopAuto();
+  pbody.innerHTML='<div class="tag">證明 · '+G0.name+'</div><h2>'+G0.q+'</h2><svg class="dg" viewBox="0 0 300 220" role="img" aria-label="'+G0.form+'證明圖">'+d.svg+'</svg><ol class="st">'+
+   d.steps.map(function(t,i){return'<li data-i="'+i+'">'+t+'</li>'}).join('')+'</ol><div class="ctl"><button data-act="prev">上一步</button><span class="cnt"></span><button data-act="next">下一步</button><button data-act="play">自動播放</button></div>';
+  unpin();showPanel('proof');applyStep();if(!reduce)play();
+}
+function openList(){
+  stopAuto();unpin();
+  pbody.innerHTML='<h2>全部 reason</h2><p class="tip">撳一個，叫佢出嚟睇解釋。</p>'+GROUPS.map(function(G0,g){return'<div class="lg">'+G0.name+'</div><div class="lst">'+
+   RR.map(function(r){return r.g===g?'<button data-act="pick" data-r="'+r.i+'">'+esc(r.zh)+'</button>':''}).join('')+'</div>'}).join('');
+  showPanel('list');
+}
+panel.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+  if(a==='prev'){stopAuto();setStep(ps-1)}else if(a==='next'){stopAuto();setStep(ps+1)}else if(a==='play'){auto?stopAuto():play()}
+  else if(a==='pick'){var o=ensure(+b.dataset.r,false);setPin(o);openReason(o)}});
+$('px').addEventListener('click',closePanel);
+
+/* ---- interaction ---- */
+function pickAt(x,y){var best=null,bd=1e9;scene.forEach(function(o){var d=Math.hypot(o.x-x,o.y-y);if(d<o.R&&d<bd){bd=d;best=o}});return best}
+function unpin(){if(!pinned)return;var o=pinned,s=clamp(2*o.man-1,-1,1);o.ph=Math.asin(s)-TAU*o.t/o.per;o.pin=false;pinned=null}
+function setPin(o){unpin();if(o){o.man=uOf(o,o.t);o.pin=true;pinned=o}}
+function setU(o,x){o.man=clamp(.5+(x-o.x)/(3.2*o.k),0,1)}
+cv.addEventListener('pointermove',function(e){
+  if(pinned&&(e.pointerType!=='touch'||e.buttons)){setU(pinned,e.clientX);return}
+  if(!pinned){hover=pickAt(e.clientX,e.clientY);cv.style.cursor=hover?'pointer':'default';if(!hover)hideTip()}});
+cv.addEventListener('pointerdown',function(e){var o=pickAt(e.clientX,e.clientY);
+  if(o){setPin(o);setU(o,e.clientX);hover=null;openReason(o)}else{if(panelOpen)closePanel();else unpin();hover=null;hideTip()}});
+cv.addEventListener('pointerleave',function(){if(!pinned){hover=null;hideTip()}});
+window.addEventListener('keydown',function(e){if(e.key==='Escape'){if(panelOpen)closePanel();else{unpin();hideTip()}}});
+pz.addEventListener('click',function(){paused=!paused;pz.textContent=paused?'播放':'暫停'});
+if(paused)pz.textContent='播放';
+$('shuf').addEventListener('click',function(){closePanel();rt=0;build()});
+$('bList').addEventListener('click',function(){panelMode==='list'?closePanel():openList()});
+var rsz;window.addEventListener('resize',function(){clearTimeout(rsz);rsz=setTimeout(function(){rt=9;build()},180)});
+build();requestAnimationFrame(function(t){last=t;requestAnimationFrame(frame)});
+})();
+</script>
+
+</body>
+</html>
