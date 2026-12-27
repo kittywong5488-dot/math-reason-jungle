@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="DSE 數學幾何 35 個 reason 嘅動態圖形叢林，附逐步圖解例題同拍照解題。">
+<script>window.MRJ_API="https://mrj-solve.math-reason-jungle.workers.dev";</script>
 <title>數學原因叢林</title>
-<meta name="description" content="A jungle of 35 DSE maths geometry reasons, each drawn only with moving lines in ink, red and ochre on paper (after Byrne's coloured Euclid). Reasons fly, sway or slide across the page, a random batch each load, each with its own stroke weight. Click one to freeze it, drag sideways to change its angle and read the explanation; press gather to make a group form a shape and watch the step-by-step proof.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
+[hidden]{display:none!important}
 /* Layout: one paper field, ground line, figures that fly, sway or slide. Header, chips and a side card float above. */
 :root{
   --paper:#f5f2ea; --ink:#1d1c1a; --red:#c9372c; --yel:#e8b83a; --mute:#8d887c;
@@ -91,6 +93,47 @@ code{font-family:var(--mono);font-size:13px;background:color-mix(in srgb,var(--y
 .ctl button{padding:6px 12px;font-size:13px;border-width:1.5px}
 .ctl button:disabled{opacity:.35;cursor:default}
 .ctl .cnt{font-family:var(--mono);font-size:12.5px;color:var(--mute);flex:1;text-align:center}
+.sv-pick{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sv-pick button{flex:1;min-width:120px}
+#svPrev{display:block;max-width:100%;max-height:200px;margin:8px 0;border:2px solid var(--ink)}
+#svPrev[hidden]{display:none}
+.sv-status{font-size:14px;color:var(--mute);margin:10px 0;line-height:1.6}
+.sv-q{font-size:14.5px;line-height:1.7;margin:8px 0;padding:8px 10px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.sv-steps{margin:10px 0;padding-left:22px}
+.sv-steps li{margin:12px 0;font-size:15px;line-height:1.7}
+.sv-why{display:block;margin-top:3px}
+.sv-chip{margin:4px 6px 0 0;padding:3px 9px;font-size:12.5px;border-width:1.5px}
+.sv-ans{font-weight:700;margin:12px 0;padding:10px 12px;border:2px solid var(--red)}
+#svOut>.dgw{position:sticky;top:-1px;z-index:3;box-shadow:0 0 0 8px var(--paper),0 8px 0 8px var(--paper);background:color-mix(in srgb,var(--ink) 5%,var(--paper));margin:10px 0 6px}
+.dgw{position:relative;overflow:hidden}.dgw>.dg{margin:0;max-height:42vh;cursor:default;user-select:none;-webkit-user-select:none;touch-action:pan-y}.dgw.zm>.dg{cursor:grab;touch-action:none}.dgw.zm>.dg:active{cursor:grabbing}
+.zc{position:absolute;top:6px;right:6px;display:flex;flex-direction:column;gap:4px;z-index:2}.zc button{width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink)}.zc button:disabled{opacity:.35}
+#svOut>.ctl{position:sticky;bottom:-1px;z-index:3;background:var(--paper);padding:8px 0}
+.sv-steps li{scroll-margin-bottom:64px;scroll-margin-top:8px}
+#panel.fs{left:0;right:0;top:0;bottom:0;width:auto;max-height:none;border:0;z-index:20;padding-top:max(16px,env(safe-area-inset-top,0px))}
+#panel.fs #px{position:fixed;top:max(8px,env(safe-area-inset-top,0px))}
+#panel.fs #pbody{max-width:1200px;margin:0 auto}
+@media (min-width:820px){#panel.fs #svOut{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 32px;align-items:start}
+#panel.fs #svOut>.dgw{grid-column:1;grid-row:1/span 6}
+#panel.fs .dgw>.dg{max-height:calc(100vh - 220px)}
+#panel.fs #svOut>:not(.dgw){grid-column:2}
+#panel.fs .sv-steps li{font-size:17px}}
+#panel.fs #svBody.done>:not(#svOut):not(#svSt){display:none}
+#panel.fs #svBody.done #svSt:empty{display:none}
+#pfs{position:absolute;top:8px;right:46px;width:32px;height:32px;border:none;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+#panel.fs #px,#panel.fs #pfs{background:var(--paper)}
+#panel.fs #pfs{position:fixed;top:max(8px,env(safe-area-inset-top,0px))}
+.sv-gvt{font-size:13px;color:var(--mute);margin:10px 0 2px}.sv-gv{margin:0;padding-left:20px;font-size:14.5px;line-height:1.8}.sv-steps .sv-gv li{margin:2px 0;font-size:14px;color:inherit}
+.sv-gate{margin:10px 0}.sv-src{font:400 12.5px/1.4 var(--sans);color:var(--mute);margin-bottom:6px}
+.sv-qt p{margin:6px 0;font-size:15.5px;line-height:1.8}
+.sv-rd{margin:8px 0 4px;padding:10px 12px;border:1.5px solid var(--ink);background:var(--paper)}
+.sv-rd p{margin:6px 0;font-size:14px;line-height:1.7;color:var(--ink)}
+.sv-rc{display:block;margin:0 auto 6px;background:color-mix(in srgb,var(--ink) 5%,var(--paper))}
+#panel.fs .sv-jg{display:none}
+.sv-hrow{display:flex;gap:6px;margin:8px 0}
+.sv-hopen{flex:1;text-align:left;display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-width:1.5px;font-weight:400}
+.sv-hq{font-size:14px;line-height:1.5}.sv-hd{font-size:12px;opacity:.65}
+.sv-hdel{padding:0 12px;border-width:1.5px}
+.sv-note{font-size:12.5px;color:var(--mute);line-height:1.6}
 @media (max-width:520px){.sub{display:none}button{padding:8px 11px}}
 @media (prefers-reduced-motion:reduce){.dg [data-s]{transition:none}.dg .hl{animation:none}}
 </style>
@@ -99,13 +142,13 @@ code{font-family:var(--mono);font-size:13px;background:color-mix(in srgb,var(--y
 <canvas id="cv" aria-label="數學原因叢林：多個幾何原因，線條自己移動"></canvas>
 <header>
   <div><h1>數學原因叢林</h1><p class="sub">DSE 演繹幾何 · 35 個 reason · 撳任何圖形睇解釋</p></div>
-  <div class="btns"><button id="bList">清單</button><button id="shuf">換一批</button><button id="pz">暫停</button></div>
+  <div class="btns"><button id="bSolve" class="pri">解題</button><button id="bList">清單</button><button id="shuf">換一批</button><button id="pz">暫停</button></div>
 </header>
 <div id="tip" role="status"><div class="n"></div><div class="a"></div><div class="r"></div></div>
 <div class="dock">
   <div id="hint">撳一個圖形，佢會停低；左右移動滑鼠，自己改變角度。</div>
 </div>
-<aside id="panel" hidden aria-live="polite"><button id="px" aria-label="關閉">×</button><div id="pbody"></div></aside>
+<aside id="panel" hidden aria-live="polite"><button id="px" aria-label="關閉">×</button><button id="pfs" aria-label="全屏" title="全屏" hidden></button><div id="pbody"></div></aside>
 <script>
 (function(){
 var D=Math.PI/180,TAU=Math.PI*2;
@@ -686,8 +729,8 @@ function disperse(){if(gf<0)return;gt=0;bar.hidden=true;if(panelMode==='proof')c
 /* ---- panel ---- */
 var panel=$('panel'),pbody=$('pbody');
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-function showPanel(m){panelMode=m;panelOpen=true;panel.hidden=false;panel.scrollTop=0}
-function closePanel(){stopAuto();panelOpen=false;panelMode=null;panel.hidden=true;unpin();hideTip()}
+function showPanel(m){var fb=$("pfs");if(fb)fb.hidden=m!=="solve";panel.classList.toggle("fs",m==="solve"&&!!window.__svFs);panelMode=m;panelOpen=true;panel.hidden=false;panel.scrollTop=0}
+function closePanel(){stopAuto();if(window.__svFs)setFs(false);panelOpen=false;panelMode=null;panel.hidden=true;unpin();hideTip()}
 function openReason(o){
   var r=RR[o.idx],G0=GROUPS[r.g];stopAuto();
   pbody.innerHTML='<div class="tag">'+G0.name+'</div><h2>'+esc(r.zh)+'</h2><div class="ab"><span>答案寫法</span><code>'+esc(r.ab)+'</code></div><p>'+esc(r.tx)+'</p>'+
@@ -697,8 +740,12 @@ function openReason(o){
 var pf=0,ps=0,pmax=0,auto=null;
 function stopAuto(){if(auto){clearInterval(auto);auto=null}var b=panel.querySelector('[data-act="play"]');if(b)b.textContent='自動播放'}
 function applyStep(){
-  panel.querySelectorAll('.dg [data-s]').forEach(function(e){var s=+e.dataset.s;e.classList.toggle('on',s<=ps);e.classList.toggle('hl',s===ps&&s>0)});
+  var sg=panel.querySelector('.dg[data-mode="cur"]');
+  if(sg){var cg=sg.querySelector('[data-s="'+ps+'"]'),kp=cg&&cg.getAttribute('data-keep')?cg.getAttribute('data-keep').split(','):[];
+    sg.querySelectorAll('[data-s]').forEach(function(e){var t=e.getAttribute('data-s');e.classList.toggle('on',t==='0'||t===String(ps)||(t==='g'&&ps===0)||kp.indexOf(t)>-1);e.classList.toggle('hl',t===String(ps)&&ps>0)})}
+  else panel.querySelectorAll('.dg [data-s]').forEach(function(e){var s=+e.dataset.s;e.classList.toggle('on',s<=ps);e.classList.toggle('hl',s===ps&&s>0)});
   panel.querySelectorAll('.st li').forEach(function(li){var i=+li.dataset.i;li.hidden=i>ps;li.classList.toggle('cur',i===ps)});
+  if(panelMode==='solve'){var cu=panel.querySelector('.sv-steps li[data-i="'+ps+'"]');if(cu&&cu.scrollIntoView)cu.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}
   var c=panel.querySelector('.cnt');if(c)c.textContent=(ps+1)+' / '+(pmax+1);
   var p=panel.querySelector('[data-act="prev"]'),n=panel.querySelector('[data-act="next"]');if(p)p.disabled=ps===0;if(n)n.disabled=ps===pmax}
 function setStep(n){ps=Math.max(0,Math.min(pmax,n));applyStep()}
@@ -719,6 +766,252 @@ panel.addEventListener('click',function(e){var b=e.target.closest('[data-act]');
   if(a==='prev'){stopAuto();setStep(ps-1)}else if(a==='next'){stopAuto();setStep(ps+1)}else if(a==='play'){auto?stopAuto():play()}
   else if(a==='pick'){var o=ensure(+b.dataset.r,false);setPin(o);openReason(o)}});
 $('px').addEventListener('click',closePanel);
+
+/* ---- 拍照解題: photo -> figure + steps drawn one by one -> history ---- */
+var API=String(window.MRJ_API||'').replace(/\/+$/,''),SM=null,svFile=null,svCtl=null,svBusy=false,svUrl=null,DB=null,UID=null,NS='http://www.w3.org/2000/svg',LK='mrj.hist';
+(function(){try{if(window.claude&&claude.use){
+  claude.use('sample').then(function(sm){if(!sm)return;SM=sm;return sm.limits().then(function(l){if(l&&l.images)$('bSolve').hidden=false})}).catch(function(){});
+  Promise.all([claude.use('db'),claude.use('user')]).then(function(r){DB=r[0];if(DB&&r[1]&&r[1].id)return r[1].id().then(function(id){UID=id||null})}).catch(function(){});
+}}catch(e){}})();
+function lsGet(){try{return JSON.parse(localStorage.getItem(LK)||'[]')}catch(e){return[]}}
+function lsSet(a){try{localStorage.setItem(LK,JSON.stringify(a.slice(0,30)))}catch(e){}}
+function lsSave(e){var a=lsGet();a.unshift(e);lsSet(a)}
+function histSave(e){if(DB&&UID)return DB.collection('data/users/'+UID).doc(e.id).set({ts:e.ts,q:e.q,data:e.data}).catch(function(){lsSave(e)});lsSave(e);return Promise.resolve()}
+function histLoad(){var loc=lsGet();if(!(DB&&UID))return Promise.resolve(loc);
+  return DB.collection('data/users/'+UID).orderBy('ts','desc').limit(50).get().then(function(s){
+    return s.docs.map(function(d){var x=d.data();return{id:d.id,ts:x.ts,q:x.q,data:x.data}}).concat(loc).sort(function(a,b){return b.ts-a.ts})}).catch(function(){return loc})}
+function histDel(e){if(DB&&UID)DB.collection('data/users/'+UID).doc(e.id).delete().catch(function(){});lsSet(lsGet().filter(function(x){return x.id!==e.id}))}
+function svMsg(c){
+  if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled')return'呢個帳戶未允許頁面使用 Claude，拍照解題用唔到。';
+  if(c==='image_rejected')return'相片用唔到（格式唔啱或者太大）。請試另一張 JPEG 或 PNG。';
+  if(c==='api_ip')return'你今日嘅解題次數用晒，聽日再試。';
+  if(c==='api_busy')return'今日全站解題名額已滿，聽日再試。';
+  if(c==='not_configured')return'解題服務暫時未開通。';
+  if(c==='upstream'||c==='error')return'解題服務暫時出錯，請稍後再試。';
+  if(c==='forbidden')return'呢個網址未獲准使用解題服務。';
+  if(c==='rate_limited')return'用得太密或者額度用晒，請稍後再試。';
+  if(c==='session_expired')return'請重新登入 Claude 再試。';
+  if(c==='cancelled')return'已經停止。';
+  if(c==='invalid_json'||c==='empty_completion'||c==='refused')return'今次睇唔明呢張相，請影清啲再試（題目要完整、光線夠、唔好反光）。';
+  return'連線出咗問題，請再撳「解題」試一次。'}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function se(tag,at,x){var n=document.createElementNS(NS,tag);for(var a in at)n.setAttribute(a,at[a]);if(x!=null)n.textContent=x;return n}
+
+var EX=[{"src":"2015 DSE 數學（必修）卷一 第 13 題","topic":"全等三角形・正方形","d":{"ok":true,"question":"ABCD 係正方形。E、F 分別係 BC、CD 上嘅點，使得 AE = BF；AE 與 BF 相交於 G。\n(a) 證明 △ABE ≅ △BCF。（2 分）\n(b) △BGE 係咪直角三角形？解釋你嘅答案。（3 分）\n(c) 若 CF = 15 cm，EG = 9 cm，求 BG。（2 分）","note":"","answer":"(a) 見上；(b) 係，∠BGE = 90°；(c) BG = 12 cm","figure":{"points":{"A":[10,10],"D":[90,10],"B":[10,90],"C":[90,90],"E":[58,90],"F":[90,42],"G":[45.3,68.8]},"lines":[["A","B"],["B","C"],["C","D"],["D","A"],["A","E"],["B","F"]],"labels":["G"]},"steps":[{"claim":"(a) AE = BF","why":"已知 given","idx":null,"draw":[{"k":"seg","a":"A","b":"E","c":"r","ticks":1},{"k":"seg","a":"B","b":"F","c":"r","ticks":1}]},{"claim":"AB = BC，∠ABE = ∠BCF = 90°","why":"正方形性質 prop. of square","idx":null,"draw":[{"k":"seg","a":"A","b":"B","c":"y","ticks":2},{"k":"seg","a":"B","b":"C","c":"y","ticks":2},{"k":"right","at":"B","p":"A","q":"C"},{"k":"right","at":"C","p":"B","q":"D"}]},{"claim":"所以 △ABE ≅ △BCF","why":"RHS","idx":11,"draw":[],"keep":[1,2]},{"claim":"(b) ∠BAE = ∠CBF","why":"≅Δ 對應角 corr. ∠s, ≅Δs","idx":11,"draw":[{"k":"angle","at":"A","p":"B","q":"E","label":"θ","c":"r"},{"k":"angle","at":"B","p":"C","q":"F","label":"θ","c":"r"}]},{"claim":"∠BAE + ∠AEB = 90°，所以 ∠CBF + ∠AEB = 90°","why":"∠ sum of Δ","idx":6,"draw":[{"k":"angle","at":"E","p":"A","q":"B","label":"φ","c":"y"}],"keep":[4]},{"claim":"∠BGE = 180° − 90° = 90°，所以 △BGE 係直角三角形","why":"∠ sum of Δ","idx":6,"draw":[{"k":"right","at":"G","p":"B","q":"E"}],"keep":[4,5]},{"claim":"(c) BE = CF = 15 cm","why":"≅Δ 對應邊 corr. sides, ≅Δs","idx":11,"draw":[{"k":"seg","a":"B","b":"E","c":"r","ticks":3},{"k":"seg","a":"C","b":"F","c":"r","ticks":3}]},{"claim":"BG² = BE² − EG² = 15² − 9² = 144，BG = 12 cm","why":"Pyth. theorem","idx":10,"draw":[{"k":"seg","a":"B","b":"G","c":"y","ticks":0},{"k":"seg","a":"G","b":"E","c":"k","ticks":0}],"keep":[6,7]}],"src":"2015 DSE 數學（必修）卷一 第 13 題","given":[{"k":"seg","a":"A","b":"B","c":"y","ticks":2},{"k":"seg","a":"B","b":"C","c":"y","ticks":2},{"k":"seg","a":"C","b":"D","c":"y","ticks":2},{"k":"seg","a":"D","b":"A","c":"y","ticks":2},{"k":"right","at":"A","p":"B","q":"D"},{"k":"right","at":"B","p":"A","q":"C"},{"k":"right","at":"C","p":"B","q":"D"},{"k":"right","at":"D","p":"A","q":"C"},{"k":"seg","a":"A","b":"E","c":"r","ticks":1},{"k":"seg","a":"B","b":"F","c":"r","ticks":1},{"k":"len","a":"C","b":"F","label":"15 cm"},{"k":"len","a":"E","b":"G","label":"9 cm"}],"givenText":["ABCD 係正方形（四邊相等，四個角都係 90°）","AE = BF","E 喺 BC 上，F 喺 CD 上","(c) CF = 15 cm，EG = 9 cm"]}},{"src":"2015 DSE 數學（必修）卷一 第 8 題","topic":"圓內接四邊形・圓周角","d":{"ok":true,"question":"ABCD 係一個圓。E 係 AC 上嘅點，使得 BC = CE。已知 AB = AD，∠ADB = 58°，∠CBD = 25°。\n求 ∠BDC 同 ∠ABE。（5 分）","note":"","answer":"∠BDC = 39°，∠ABE = 22°","figure":{"points":{"O":[50,50],"A":[50.0,5.0],"B":[9.6,69.7],"C":[60.9,93.7],"D":[90.4,69.7],"E":[54.0,37.5]},"lines":[["A","B"],["A","D"],["B","D"],["B","C"],["C","D"],["A","C"],["B","E"]],"circles":[{"center":"O","through":"A","hide":true}]},"steps":[{"claim":"∠ABD = ∠ADB = 58°","why":"AB = AD，等腰三角形底角 base ∠s, isos. Δ","idx":8,"draw":[{"k":"seg","a":"A","b":"B","c":"y","ticks":1},{"k":"seg","a":"A","b":"D","c":"y","ticks":1},{"k":"angle","at":"D","p":"A","q":"B","label":"58°","c":"y"},{"k":"angle","at":"B","p":"A","q":"D","label":"58°","c":"y"}]},{"claim":"∠BAD = 180° − 58° − 58° = 64°","why":"∠ sum of Δ","idx":6,"draw":[{"k":"angle","at":"A","p":"B","q":"D","label":"64°","c":"k","r":24}],"keep":[1]},{"claim":"∠BCD = 180° − 64° = 116°","why":"opp. ∠s, cyclic quad.","idx":27,"draw":[{"k":"angle","at":"C","p":"B","q":"D","label":"116°","c":"k"}],"keep":[2]},{"claim":"∠BDC = 180° − 116° − 25° = 39°","why":"∠ sum of Δ","idx":6,"draw":[{"k":"angle","at":"D","p":"B","q":"C","label":"39°","c":"r","r":26},{"k":"angle","at":"B","p":"D","q":"C","label":"25°","c":"y","r":26}],"keep":[3]},{"claim":"∠ACB = ∠ADB = 58°","why":"∠s in the same segment","idx":26,"draw":[{"k":"angle","at":"C","p":"A","q":"B","label":"58°","c":"y"}],"keep":[1]},{"claim":"∠CBE = ∠CEB = (180° − 58°) ÷ 2 = 61°","why":"BC = CE，isos. Δ；∠ sum of Δ","idx":8,"draw":[{"k":"seg","a":"B","b":"C","c":"r","ticks":1},{"k":"seg","a":"C","b":"E","c":"r","ticks":1},{"k":"angle","at":"B","p":"C","q":"E","label":"61°","c":"r","r":30}]},{"claim":"∠ABC = 58° + 25° = 83°，∠ABE = 83° − 61° = 22°","why":"","idx":null,"draw":[{"k":"angle","at":"B","p":"A","q":"C","label":"83°","c":"k","r":56},{"k":"angle","at":"B","p":"A","q":"E","label":"22°","c":"r","r":42}],"keep":[6]}],"src":"2015 DSE 數學（必修）卷一 第 8 題","given":[{"k":"seg","a":"A","b":"B","c":"y","ticks":1},{"k":"seg","a":"A","b":"D","c":"y","ticks":1},{"k":"seg","a":"B","b":"C","c":"r","ticks":2},{"k":"seg","a":"C","b":"E","c":"r","ticks":2},{"k":"angle","at":"D","p":"A","q":"B","label":"58°","c":"y"},{"k":"angle","at":"B","p":"D","q":"C","label":"25°","c":"r"}],"givenText":["A、B、C、D 喺同一個圓上","AB = AD","BC = CE（E 喺 AC 上）","∠ADB = 58°","∠CBD = 25°"]}},{"src":"2013 DSE 數學（必修）卷一 第 7 題","topic":"全等三角形・對角線","d":{"ok":true,"question":"ABCD 係四邊形，對角線 AC 與 BD 相交於 E。已知 BE = CE，∠BAC = ∠BDC。\n(a) 證明 △ABC ≅ △DCB。\n(b) 考慮圖中嘅三角形：(i) 有幾多對全等三角形？(ii) 有幾多對相似三角形？（共 4 分）","note":"(b) 嘅對數請同評分參考核對。","answer":"(b)(i) 全等 3 對；(ii) 相似 4 對（全等嘅亦算相似）","figure":{"points":{"A":[10,15],"D":[90,15],"B":[28,85],"C":[72,85],"E":[50.0,60.2]},"lines":[["A","B"],["B","C"],["C","D"],["D","A"],["A","C"],["B","D"]],"labels":["E"]},"steps":[{"claim":"(a) ∠DBC = ∠ACB","why":"BE = CE，base ∠s, isos. Δ","idx":8,"draw":[{"k":"seg","a":"B","b":"E","c":"r","ticks":1},{"k":"seg","a":"C","b":"E","c":"r","ticks":1},{"k":"angle","at":"B","p":"C","q":"D","label":"θ","c":"r"},{"k":"angle","at":"C","p":"B","q":"A","label":"θ","c":"r"}]},{"claim":"∠BAC = ∠CDB","why":"已知 given","idx":null,"draw":[{"k":"angle","at":"A","p":"B","q":"C","label":"α","c":"y"},{"k":"angle","at":"D","p":"C","q":"B","label":"α","c":"y"}]},{"claim":"BC = CB，所以 △ABC ≅ △DCB","why":"AAS","idx":11,"draw":[{"k":"seg","a":"B","b":"C","c":"k","ticks":2}],"keep":[1,2]},{"claim":"(b)(i) AB = DC，AC = DB","why":"≅Δ 對應邊 corr. sides, ≅Δs","idx":11,"draw":[{"k":"seg","a":"A","b":"B","c":"y","ticks":3},{"k":"seg","a":"D","b":"C","c":"y","ticks":3},{"k":"seg","a":"A","b":"C","c":"k","ticks":2},{"k":"seg","a":"B","b":"D","c":"k","ticks":2}]},{"claim":"AB = DC，BD = CA，AD 公共，所以 △ABD ≅ △DCA","why":"SSS","idx":11,"draw":[{"k":"seg","a":"A","b":"D","c":"k","ticks":1}],"keep":[4]},{"claim":"∠AEB = ∠DEC，∠BAE = ∠CDE，BE = CE，所以 △ABE ≅ △DCE","why":"vert. opp. ∠s；AAS","idx":2,"draw":[{"k":"angle","at":"E","p":"A","q":"B","label":"φ","c":"k"},{"k":"angle","at":"E","p":"D","q":"C","label":"φ","c":"k"}],"keep":[1,2]},{"claim":"全等：△ABC ≅ △DCB、△ABD ≅ △DCA、△ABE ≅ △DCE，共 3 對","why":"","idx":null,"draw":[]},{"claim":"(ii) AE = AC − CE = BD − BE = DE；∠AED = ∠BEC，AE : BE = DE : CE，所以 △AED ~ △BEC。連同 3 對全等，相似共 4 對","why":"vert. opp. ∠s；ratio of 2 sides, inc. ∠","idx":12,"draw":[{"k":"angle","at":"E","p":"A","q":"D","label":"β","c":"y","r":28},{"k":"angle","at":"E","p":"B","q":"C","label":"β","c":"y","r":28}],"keep":[1]}],"src":"2013 DSE 數學（必修）卷一 第 7 題","given":[{"k":"seg","a":"B","b":"E","c":"r","ticks":1},{"k":"seg","a":"C","b":"E","c":"r","ticks":1},{"k":"angle","at":"A","p":"B","q":"C","label":"α","c":"y"},{"k":"angle","at":"D","p":"C","q":"B","label":"α","c":"y"}],"givenText":["BE = CE","∠BAC = ∠BDC（兩個都係 α）"]}},{"src":"2014 DSE 數學（必修）卷一 第 9 題","topic":"相似三角形・畢氏定理逆定理","d":{"ok":true,"question":"D 係 AC 上嘅點，使得 ∠BAC = ∠CBD。\n(a) 證明 △ABC ~ △BDC。\n(b) 若 AC = 25 cm，BC = 20 cm，BD = 12 cm，△BCD 係咪直角三角形？解釋你嘅答案。（共 5 分）","note":"","answer":"係，∠BDC = 90°","figure":{"points":{"A":[10,85],"C":[90,85],"D":[38.8,85],"B":[38.8,46.6]},"lines":[["A","B"],["B","C"],["A","C"],["B","D"]]},"steps":[{"claim":"(a) ∠BAC = ∠CBD","why":"已知 given","idx":null,"draw":[{"k":"angle","at":"A","p":"C","q":"B","label":"α","c":"r"},{"k":"angle","at":"B","p":"D","q":"C","label":"α","c":"r"}]},{"claim":"∠ACB = ∠BCD","why":"公共角 common ∠","idx":null,"draw":[{"k":"angle","at":"C","p":"A","q":"B","label":"β","c":"y"}]},{"claim":"所以 △ABC ~ △BDC","why":"AAA / AA","idx":12,"draw":[],"keep":[1,2]},{"claim":"(b) AC : BC = BC : DC，即 25 : 20 = 20 : DC，DC = 16 cm","why":"~Δ 對應邊成比例 corr. sides, ~Δs","idx":12,"draw":[{"k":"seg","a":"D","b":"C","c":"y","ticks":0}]},{"claim":"BD² + DC² = 12² + 16² = 400 = 20² = BC²，所以 △BCD 係直角三角形，∠BDC = 90°","why":"converse of Pyth. theorem","idx":10,"draw":[{"k":"right","at":"D","p":"B","q":"C"}],"keep":[4]}],"src":"2014 DSE 數學（必修）卷一 第 9 題","given":[{"k":"angle","at":"A","p":"C","q":"B","label":"α","c":"r"},{"k":"angle","at":"B","p":"D","q":"C","label":"α","c":"r"},{"k":"len","a":"A","b":"C","label":"25 cm"},{"k":"len","a":"B","b":"C","label":"20 cm"},{"k":"len","a":"B","b":"D","label":"12 cm"}],"givenText":["D 喺 AC 上","∠BAC = ∠CBD（兩個都係 α）","(b) AC = 25 cm，BC = 20 cm，BD = 12 cm"]}},{"src":"2017 DSE 數學（必修）卷一 第 10 題","topic":"全等三角形・扇形面積","d":{"ok":true,"question":"OPQR 係四邊形，OP = OQ = OR。OQ 與 PR 相交於 S，S 係 PR 嘅中點。\n(a) 證明 △OPS ≅ △ORS。（2 分）\n(b) 已知 O 係經過 P、Q、R 嘅圓嘅圓心。若 OQ = 6 cm，∠PRQ = 10°，以 π 表示扇形 OPQR 嘅面積。（4 分）","note":"","answer":"(a) 見上；(b) 扇形 OPQR 面積 = 4π cm²","figure":{"points":{"O":[50,50],"P":[84.5,21.1],"Q":[92.3,34.6],"R":[95.0,50.0],"S":[89.8,35.5]},"lines":[["O","P"],["O","R"],["O","Q"],["P","R"],["P","Q"],["Q","R"]],"labels":["S"]},"steps":[{"claim":"(a) OP = OR","why":"已知 given","idx":null,"draw":[{"k":"seg","a":"O","b":"P","c":"r","ticks":1},{"k":"seg","a":"O","b":"R","c":"r","ticks":1}]},{"claim":"PS = RS","why":"S 係 PR 中點 mid-pt.","idx":9,"draw":[{"k":"seg","a":"P","b":"S","c":"y","ticks":2},{"k":"seg","a":"R","b":"S","c":"y","ticks":2}]},{"claim":"OS = OS，所以 △OPS ≅ △ORS","why":"SSS","idx":11,"draw":[{"k":"seg","a":"O","b":"S","c":"k","ticks":3}],"keep":[1,2]},{"claim":"(b) ∠POQ = ∠QOR","why":"≅Δ 對應角 corr. ∠s, ≅Δs","idx":11,"draw":[{"k":"angle","at":"O","p":"P","q":"Q","label":"x","c":"y"},{"k":"angle","at":"O","p":"Q","q":"R","label":"x","c":"y"}]},{"claim":"∠POQ = 2 × ∠PRQ = 2 × 10° = 20°","why":"∠ at centre twice ∠ at circumference","idx":24,"draw":[{"k":"circ","o":"O","t":"P"},{"k":"angle","at":"R","p":"P","q":"Q","label":"10°","c":"r"},{"k":"angle","at":"O","p":"P","q":"Q","label":"20°","c":"r","r":34}],"keep":[4]},{"claim":"∠POR = 20° + 20° = 40°，扇形 OPQR 面積 = 40/360 × π × 6² = 4π cm²","why":"","idx":null,"draw":[{"k":"angle","at":"O","p":"P","q":"R","label":"40°","c":"k","r":48}],"keep":[5]}],"src":"2017 DSE 數學（必修）卷一 第 10 題","given":[{"k":"seg","a":"O","b":"P","c":"r","ticks":1},{"k":"seg","a":"O","b":"Q","c":"r","ticks":1},{"k":"seg","a":"O","b":"R","c":"r","ticks":1},{"k":"seg","a":"P","b":"S","c":"y","ticks":2},{"k":"seg","a":"R","b":"S","c":"y","ticks":2},{"k":"angle","at":"R","p":"P","q":"Q","label":"10°","c":"r"},{"k":"len","a":"O","b":"Q","label":"6 cm"}],"givenText":["OP = OQ = OR","S 係 PR 中點（PS = SR）","(b) O 係經過 P、Q、R 嘅圓嘅圓心","(b) OQ = 6 cm，∠PRQ = 10°"]}},{"src":"出處待補","topic":"全等三角形・平行線","d":{"ok":true,"question":"BCDE 係四邊形，A 係四邊形內嘅一點，使得 AC // ED，AD // BC。已知 ∠ABC = ∠AED，AB = AE。\n(a) 證明 △ABC ≅ △AED。\n(b) 若 ∠ABC = 39°，∠DAE = 87°，求 ∠ACD。","note":"","answer":"(a) 見上；(b) ∠ACD = 63°","figure":{"points":{"A":[50,45],"B":[95.7,65.3],"E":[4.3,65.3],"C":[67.7,10.3],"D":[32.3,10.3]},"lines":[["B","C"],["C","D"],["D","E"],["E","B"],["A","B"],["A","C"],["A","D"],["A","E"]]},"steps":[{"claim":"(a) ∠ACB = ∠CAD","why":"AD // BC，alt. ∠s","idx":4,"draw":[{"k":"par","a":"A","b":"D","c":"B","d":"C"},{"k":"angle","at":"C","p":"B","q":"A","label":"x","c":"r"},{"k":"angle","at":"A","p":"C","q":"D","label":"x","c":"r"}]},{"claim":"∠CAD = ∠ADE，所以 ∠ACB = ∠ADE","why":"AC // ED，alt. ∠s","idx":4,"draw":[{"k":"par","a":"A","b":"C","c":"E","d":"D"},{"k":"angle","at":"D","p":"A","q":"E","label":"x","c":"r"}],"keep":[1]},{"claim":"∠ABC = ∠AED，∠ACB = ∠ADE，AB = AE，所以 △ABC ≅ △AED","why":"已知 given；AAS","idx":11,"draw":[{"k":"seg","a":"A","b":"B","c":"y","ticks":1},{"k":"seg","a":"A","b":"E","c":"y","ticks":1},{"k":"angle","at":"B","p":"A","q":"C","label":"θ","c":"y","r":24},{"k":"angle","at":"E","p":"D","q":"A","label":"θ","c":"y","r":24}],"keep":[1,2]},{"claim":"(b) ∠BAC = ∠EAD = 87°，所以 ∠ACB = 180° − 39° − 87° = 54°","why":"≅Δ 對應角；∠ sum of Δ","idx":6,"draw":[{"k":"angle","at":"A","p":"B","q":"C","label":"87°","c":"k","r":34},{"k":"angle","at":"A","p":"D","q":"E","label":"87°","c":"k","r":34},{"k":"angle","at":"C","p":"B","q":"A","label":"54°","c":"y"}],"keep":[3]},{"claim":"∠CAD = ∠ACB = 54°；AC = AD","why":"alt. ∠s, AD // BC；≅Δ 對應邊","idx":4,"draw":[{"k":"seg","a":"A","b":"C","c":"r","ticks":2},{"k":"seg","a":"A","b":"D","c":"r","ticks":2},{"k":"angle","at":"A","p":"C","q":"D","label":"54°","c":"r","r":46}],"keep":[4]},{"claim":"∠ACD = ∠ADC = (180° − 54°) ÷ 2 = 63°","why":"AC = AD，isos. Δ；∠ sum of Δ","idx":8,"draw":[{"k":"angle","at":"C","p":"A","q":"D","label":"63°","c":"y"},{"k":"angle","at":"D","p":"C","q":"A","label":"63°","c":"y"}],"keep":[5]}],"src":"出處待補","given":[{"k":"par","a":"A","b":"D","c":"B","d":"C"},{"k":"par","a":"A","b":"C","c":"E","d":"D"},{"k":"seg","a":"A","b":"B","c":"y","ticks":1},{"k":"seg","a":"A","b":"E","c":"y","ticks":1},{"k":"angle","at":"B","p":"A","q":"C","label":"θ","c":"y","r":24},{"k":"angle","at":"E","p":"D","q":"A","label":"θ","c":"y","r":24},{"k":"angle","at":"A","p":"D","q":"E","label":"87°","c":"k","r":34}],"givenText":["AD // BC","AC // ED","AB = AE","∠ABC = ∠AED（兩個都係 θ）","(b) ∠ABC = 39°，∠DAE = 87°"]}},{"src":"出處待補","topic":"圓周角・半圓上的圓周角","d":{"ok":true,"question":"PR 係圓 PQRS 嘅直徑。PR 與 QS 相交於 T。若 ∠PSQ = 41°，∠PTQ = 68°，求 ∠RQS 同 ∠PQS。（4 分）","note":"","answer":"∠RQS = 27°，∠PQS = 63°","figure":{"points":{"O":[50,50],"P":[15.5,78.9],"R":[84.5,21.1],"Q":[16.6,19.9],"S":[93.7,60.9],"T":[59.0,42.5]},"lines":[["P","R"],["Q","S"],["P","Q"],["Q","R"],["P","S"]],"circles":[{"center":"O","through":"P","hide":true}],"labels":["T"]},"steps":[{"claim":"∠PQR = 90°","why":"PR 係直徑，∠ in semi-circle","idx":25,"draw":[{"k":"right","at":"Q","p":"P","q":"R"}]},{"claim":"∠PRQ = ∠PSQ = 41°","why":"∠s in the same segment","idx":26,"draw":[{"k":"angle","at":"S","p":"P","q":"Q","label":"41°","c":"r"},{"k":"angle","at":"R","p":"P","q":"Q","label":"41°","c":"r"}]},{"claim":"∠PTQ = ∠TRQ + ∠RQS，即 68° = 41° + ∠RQS，所以 ∠RQS = 27°","why":"ext. ∠ of Δ","idx":7,"draw":[{"k":"angle","at":"T","p":"P","q":"Q","label":"68°","c":"y"},{"k":"angle","at":"Q","p":"R","q":"S","label":"27°","c":"k"}],"keep":[2]},{"claim":"∠PQS = ∠PQR − ∠RQS = 90° − 27° = 63°","why":"","idx":null,"draw":[{"k":"angle","at":"Q","p":"P","q":"S","label":"63°","c":"y","r":30}],"keep":[1,3]}],"src":"出處待補","given":[{"k":"seg","a":"P","b":"R","c":"k","ticks":0},{"k":"angle","at":"S","p":"P","q":"Q","label":"41°","c":"r"},{"k":"angle","at":"T","p":"P","q":"Q","label":"68°","c":"y"}],"givenText":["PR 係圓嘅直徑","PR 與 QS 相交於 T","∠PSQ = 41°","∠PTQ = 68°"]}},{"src":"出處待補","topic":"相似三角形・畢氏定理逆定理","d":{"ok":true,"question":"圖中 AB 與 CD 相交於 E，已知 AC // DB。\n(a) 證明 △ACE ~ △BDE。\n(b) 若 AB = 20 cm，AC = 10 cm，BD = 15 cm，CE = 7 cm，△BDE 係咪直角三角形？解釋你嘅答案。（共 5 分）","note":"","answer":"唔係直角三角形","figure":{"points":{"E":[50,50],"A":[21.3,22.2],"B":[93.1,91.8],"C":[71.3,22.2],"D":[18.1,91.7]},"lines":[["A","C"],["D","B"],["A","B"],["C","D"]],"labels":["E"]},"steps":[{"claim":"(a) ∠ACE = ∠BDE","why":"AC // DB，alt. ∠s","idx":4,"draw":[{"k":"par","a":"A","b":"C","c":"D","d":"B"},{"k":"angle","at":"C","p":"A","q":"E","label":"x","c":"r"},{"k":"angle","at":"D","p":"B","q":"E","label":"x","c":"r"}]},{"claim":"∠AEC = ∠BED","why":"vert. opp. ∠s","idx":2,"draw":[{"k":"angle","at":"E","p":"A","q":"C","label":"y","c":"y"},{"k":"angle","at":"E","p":"B","q":"D","label":"y","c":"y"}]},{"claim":"所以 △ACE ~ △BDE","why":"AAA / AA","idx":12,"draw":[],"keep":[1,2]},{"claim":"(b) AE : BE = CE : DE = AC : BD = 10 : 15 = 2 : 3。AB = 20，所以 BE = 20 × 3/5 = 12 cm，DE = 7 × 3/2 = 10.5 cm","why":"~Δ 對應邊成比例","idx":12,"draw":[{"k":"seg","a":"B","b":"E","c":"r","ticks":0},{"k":"seg","a":"D","b":"E","c":"y","ticks":0}]},{"claim":"BE² + DE² = 12² + 10.5² = 254.25，BD² = 15² = 225，兩者唔相等","why":"","idx":10,"draw":[],"keep":[4]},{"claim":"所以 △BDE 唔係直角三角形","why":"converse of Pyth. theorem","idx":10,"draw":[],"keep":[4]}],"src":"出處待補","given":[{"k":"par","a":"A","b":"C","c":"D","d":"B"},{"k":"len","a":"A","b":"B","label":"20 cm"},{"k":"len","a":"A","b":"C","label":"10 cm"},{"k":"len","a":"B","b":"D","label":"15 cm"},{"k":"len","a":"C","b":"E","label":"7 cm"}],"givenText":["AB 與 CD 相交於 E","AC // DB","(b) AB = 20 cm，AC = 10 cm，BD = 15 cm，CE = 7 cm"]}}];
+function openSolve(tab){
+  stopAuto();unpin();
+  pbody.textContent='';
+  pbody.appendChild(el('div','tag','拍照解題'));pbody.appendChild(el('h2','','影一題幾何題'));
+  var tabs=el('div','sv-pick'),tn=el('button','','拍照解題'),th=el('button','','歷史記錄'),te=el('button','','例題');tabs.appendChild(tn);tabs.appendChild(th);tabs.appendChild(te);if(!canSolve()){tn.hidden=true;th.hidden=true;tab='ex';pbody.querySelector('h2').textContent='解題例題'}pbody.appendChild(tabs);
+  var body=el('div');body.id='svBody';pbody.appendChild(body);
+  tn.onclick=function(){stopAuto();svNew()};th.onclick=function(){stopAuto();svHist()};te.onclick=function(){stopAuto();svEx()};
+  showPanel('solve');tab==='hist'?svHist():tab==='ex'?svEx():svNew();
+}
+var ICO_ON='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M2 7V2h5M11 2h5v5M16 11v5h-5M7 16H2v-5"/></svg>',ICO_OFF='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 2v5H2M16 7h-5V2M11 16v-5h5M2 11h5v5"/></svg>';
+$('pfs').innerHTML=ICO_ON;$('pfs').onclick=function(){setFs(!window.__svFs)};
+function setFs(on){$('pfs').innerHTML=on?ICO_OFF:ICO_ON;var l=on?'退出全屏':'全屏';$('pfs').setAttribute('aria-label',l);$('pfs').title=l;window.__svFs=!!on;panel.classList.toggle('fs',!!on);document.body.classList.toggle('svfs',!!on);if(panelMode==='solve'&&panel.querySelector('.sv-steps'))setTimeout(applyStep,60)}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&window.__svFs&&panelMode==='solve'){e.stopPropagation();setFs(false);}});
+function canSolve(){return !!(SM||API)}
+function shrinkImg(file){return new Promise(function(res,rej){
+  var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){URL.revokeObjectURL(u);var m=1600,r=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(im.naturalWidth*r));c.height=Math.max(1,Math.round(im.naturalHeight*r));var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+    res(c.toDataURL('image/jpeg',.85).split(',')[1])};
+  im.onerror=function(){URL.revokeObjectURL(u);rej({code:'image_rejected'})};im.src=u})}
+function apiSolve(file,signal){
+  return shrinkImg(file).then(function(b64){
+    return fetch(API+'/solve',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({image:b64,mediaType:'image/jpeg'}),signal:signal})
+  }).then(function(r){return r.text().then(function(t){var d=null;try{d=JSON.parse(t.trim())}catch(e){}
+    if(!d)throw{code:'error'};
+    if(d.ok===false){throw{code:d.code==='rate_limited'?'api_ip':d.code==='busy'?'api_busy':d.code}}
+    return d.result})},function(e){if(e&&e.name==='AbortError')throw{code:'cancelled'};throw e&&e.code?e:{code:'error'}})}
+function svNew(){
+  svFile=null;var b=$('svBody');b.textContent='';b.classList.remove('done');
+  b.innerHTML='<p class="tip">影低或者揀一張題目相。Claude 會讀出題目，再一步步畫圖解答，每步附上 reason。撳 reason 會喺叢林叫出對應嘅圖形。</p>'+
+   '<div class="sv-pick"><button id="svCam">影相</button><button id="svGal">揀相簿</button></div>'+
+   '<input type="file" id="svIn1" accept="image/*" capture="environment" hidden><input type="file" id="svIn2" accept="image/*" hidden>'+
+   '<img id="svPrev" alt="題目相片預覽" hidden><button class="btn" id="svGo" disabled>解題</button><button class="btn" id="svStop" hidden style="background:transparent;color:var(--ink)">停止</button>'+
+   '<div class="sv-status" id="svSt"></div><div id="svOut"></div>'+
+   '<p class="sv-note">解答由 AI 產生，可能出錯，請同課本或老師核對。相片會傳俾 Claude 處理，唔好影有個人資料嘅嘢。'+(SM?'':'相片會先經 Cloudflare 伺服器轉交，伺服器唔會儲存相片，只記錄每日次數。每人每日有使用上限。')+'每次解答會儲存喺「歷史記錄」（相片本身唔會儲存）。</p>';
+  function pick(f){if(!f)return;svFile=f;if(svUrl)URL.revokeObjectURL(svUrl);svUrl=URL.createObjectURL(f);var im=$('svPrev');im.src=svUrl;im.hidden=false;$('svGo').disabled=false;$('svSt').textContent='';$('svOut').textContent=''}
+  $('svCam').onclick=function(){$('svIn1').click()};$('svGal').onclick=function(){$('svIn2').click()};
+  $('svIn1').onchange=function(e){pick(e.target.files[0])};$('svIn2').onchange=function(e){pick(e.target.files[0])};
+  $('svGo').onclick=svSolve;$('svStop').onclick=function(){if(svCtl)svCtl.abort()};
+}
+function svEx(){
+  var b=$('svBody');b.textContent='';b.classList.remove('done');
+  b.appendChild(el('p','sv-note','Claude 預先解好嘅例題，只寫出處，題目由 Claude 按原題整理，請對照原試卷。你可以先自己做，再撳「開始解題」睇圖解。解答可能出錯，請自行核對。'));
+  EX.forEach(function(e){var row=el('div','sv-hrow'),open=el('button','sv-hopen');
+    open.appendChild(el('span','sv-hq',e.src));open.appendChild(el('span','sv-hd',e.topic));
+    open.onclick=function(){svShow(e.d,true,svEx,{gate:true})};row.appendChild(open);b.appendChild(row)});
+}
+function svHist(){
+  var b=$('svBody');b.textContent='';var st=el('div','sv-status','載入緊記錄…');st.id='svSt';b.appendChild(st);
+  histLoad().then(function(a){
+    st.textContent=a.length?'':'未有記錄。解過嘅題目會儲存喺度。';
+    if(DB&&UID)b.appendChild(el('p','sv-note','記錄儲存喺你自己嘅帳戶，其他人睇唔到。'));
+    else b.appendChild(el('p','sv-note','記錄只儲存喺呢部裝置嘅瀏覽器。'));
+    a.forEach(function(e){var row=el('div','sv-hrow'),open=el('button','sv-hopen'),del=el('button','sv-hdel','刪');
+      open.appendChild(el('span','sv-hq',e.q||'（冇題目文字）'));open.appendChild(el('span','sv-hd',new Date(e.ts).toLocaleString('zh-HK')));
+      open.onclick=function(){var d;try{d=JSON.parse(e.data)}catch(x){return}svShow(d,true)};
+      del.onclick=function(){histDel(e);row.remove()};row.appendChild(open);row.appendChild(del);b.appendChild(row)})});
+}
+function svShow(d,fromHist,backFn,opts){
+  var b=$('svBody');b.textContent='';
+  if(fromHist){var back=el('button','sv-chip',backFn?'返回例題':'返回記錄');back.onclick=function(){stopAuto();backFn?backFn():svHist()};b.appendChild(back)}
+  var st=el('div','sv-status');st.id='svSt';b.appendChild(st);var out=el('div');out.id='svOut';b.appendChild(out);svRender(d,opts);
+}
+function svSolve(){
+  if(!canSolve()||!svFile||svBusy)return;
+  var list=RR.map(function(r){return r.i+' = '+r.zh+'（'+r.ab+'）'}).join('\n');
+  var prompt='你係香港 DSE 數學科（演繹幾何）嘅導師。圖片係一題幾何證明或計算題嘅相片。\n'+
+   '做法：先讀出題目，再用 DSE 答案嘅寫法逐步解答：每一步一個結論（claim），加上理由（why，例如 alt. ∠s, AB // CD）。\n'+
+   '理由盡量用下面清單入面嘅，並填返佢嘅編號 idx；清單冇嘅理由（例如 given、common side、公式）idx 填 null，理由照寫喺 why。\n清單：\n'+list+'\n\n'+
+   '圖形：根據相入面嘅圖，畫出一幅簡化圖。座標用 0 至 100 嘅數字（x 向右、y 向下），盡量跟返原圖嘅比例同位置。\n'+
+   'figure.points 係所有點嘅座標，例如 {"A":[50,10],"B":[10,90]}；figure.lines 係題目原圖已有嘅線，例如 [["A","B"],["B","C"]]；figure.circles 係原圖嘅圓，例如 [{"center":"O","through":"A"}]。\n'+
+   '輔助線唔好放入 figure.lines，要喺用到嗰一步嘅 draw 入面用 aux 加；輔助線嘅端點都要放喺 figure.points。\n'+
+   '每一步嘅 draw 係呢步要喺圖上畫出嘅嘢（只畫呢步新嘅）。換步時，上一步畫嘅會自動消失，令圖保持清晰；如果呢步嘅推理需要睇住之前某幾步畫過嘅記號，喺 keep 填返嗰幾步嘅編號（由 1 開始），否則 keep 填 []，唔好貪多。draw 可以係：\n'+
+   '{"k":"angle","at":"B","p":"A","q":"C","label":"50°","c":"r"}  標示以 B 為頂點、由 BA 到 BC 嘅角，c 係顏色：r 紅、y 黃、k 墨黑\n'+
+   '{"k":"right","at":"B","p":"A","q":"C"}  直角記號\n'+
+   '{"k":"seg","a":"A","b":"B","c":"r","ticks":1}  標示一條線段，ticks 係相等記號數目（1 至 3）\n'+
+   '{"k":"aux","a":"A","b":"D"}  加一條輔助線（虛線）\n'+
+   '{"k":"par","a":"A","b":"B","c":"C","d":"D"}  標示 AB // CD\n'+
+   '用到嘅點名必須喺 figure.points 入面。顏色要前後一致：同一組相等嘅角用同一個顏色。\n\n'+
+   '用繁體中文（香港書面語）。如果相唔清楚、題目唔完整或者唔係數學題，ok 填 false 並喺 note 講明；如果某個數值睇唔清要估，喺 note 講。唔好作題目入面冇嘅數據。\n'+
+   '加上 given：題目已知條件嘅標示（用同 draw 一樣格式，例如相等邊用 seg 加 ticks、已知角度用 angle 加 label、平行用 par、直角用 right、已知長度用 {\"k\":\"len\",\"a\":\"A\",\"b\":\"B\",\"label\":\"5 cm\"}），以及 givenText：用文字逐條列出已知條件。\n只回覆一個 JSON 物件：{"ok":boolean,"note":string,"question":string,"figure":{"points":{},"lines":[],"circles":[]},"given":[],"givenText":[],"steps":[{"claim":string,"why":string,"idx":number|null,"draw":[],"keep":[]}],"answer":string}';
+  svBusy=true;svCtl=new AbortController();
+  $('svGo').disabled=true;$('svStop').hidden=false;$('svSt').textContent='Claude 睇緊題目同畫圖，大約要一至兩分鐘…';$('svOut').textContent='';
+  (SM?SM.json(prompt,{images:[svFile],modelTier:'complex',signal:svCtl.signal,cache:false}):apiSolve(svFile,svCtl.signal)).then(function(d){
+    $('svSt').textContent='';
+    if(!d||d.ok===false){$('svSt').textContent=(d&&d.note)||'睇唔明呢張相，請影清啲再試。';return}
+    svRender(d);var ts=Date.now();
+    histSave({id:String(ts),ts:ts,q:String(d.question||'').slice(0,120),data:JSON.stringify(d)}).then(function(){var s=$('svSt');if(s&&!s.textContent)s.textContent='已儲存到歷史記錄。'});
+  }).catch(function(e){var s=$('svSt');if(s)s.textContent=svMsg(e&&e.code)}).then(function(){svBusy=false;svCtl=null;var g=$('svGo'),st=$('svStop');if(g)g.disabled=false;if(st)st.hidden=true});
+}
+
+/* figure builder: base drawing is step 0; step i draws what its draw[] says (all text via textContent) */
+function buildFig(d){
+  var F=d.figure||{},pts={},num=function(v){return isFinite(+v)},okp=function(p){return Array.isArray(p)&&p.length>=2&&num(p[0])&&num(p[1])};
+  Object.keys(F.points||{}).forEach(function(n){var p=F.points[n];if(okp(p))pts[n]=[40+clamp(+p[0],0,100)*2.2,10+clamp(+p[1],0,100)*2.2]});
+  var names=Object.keys(pts);if(!names.length)return null;
+  var cenx=0,ceny=0;names.forEach(function(n){cenx+=pts[n][0];ceny+=pts[n][1]});cenx/=names.length;ceny/=names.length;
+  var svg=se('svg',{'class':'dg','data-mode':'cur',viewBox:'0 0 300 240',role:'img','aria-label':'解題圖'}),base={},shown={},g0=se('g',{'data-s':'0'});svg.appendChild(g0);
+  function lab(g,n){if(shown[n]||!pts[n])return;shown[n]=1;var p=pts[n],dx=p[0]-cenx,dy=p[1]-ceny,l=Math.hypot(dx,dy)||1;
+    g.appendChild(se('circle',{'class':'dot',cx:p[0],cy:p[1],r:2.6}));g.appendChild(se('text',{'class':'lbl',x:p[0]+dx/l*11,y:p[1]+dy/l*11,'text-anchor':'middle','dominant-baseline':'central'},n))}
+  (Array.isArray(F.lines)?F.lines:[]).forEach(function(l){if(!Array.isArray(l))return;var a=pts[l[0]],b=pts[l[1]];if(a&&b){g0.appendChild(se('line',{'class':'ln',x1:a[0],y1:a[1],x2:b[0],y2:b[1]}));base[l[0]]=base[l[1]]=1}});
+  (Array.isArray(F.circles)?F.circles:[]).forEach(function(c){var o=c&&pts[c.center],t=c&&pts[c.through];if(o&&t){g0.appendChild(se('circle',{'class':'ln nf',cx:o[0],cy:o[1],r:Math.hypot(t[0]-o[0],t[1]-o[1])}));base[c.through]=1;if(!c.hide)base[c.center]=1}});
+  (Array.isArray(F.labels)?F.labels:[]).forEach(function(n){if(pts[n])base[n]=1});
+  var hid={};(Array.isArray(F.circles)?F.circles:[]).forEach(function(c){if(c&&c.hide)hid[c.center]=1});
+  names.forEach(function(n){if(!hid[n])lab(g0,n)});
+  var CL={r:'w1',y:'w2',k:'w3'},STR={r:'var(--red)',y:'var(--yel)',k:'var(--ink)'};
+  function drawItems(g,arr){var cnt={};arr.forEach(function(it){if(!it)return;var k0=it.k;
+      var V=pts[it.at],A=pts[it.p],B=pts[it.q];
+      if((k0==='angle'||k0==='right')&&V&&A&&B){var a1=ang(V[0],V[1],A[0],A[1]),a2=ang(V[0],V[1],B[0],B[1]),dd=norm(a2-a1);
+        if(k0==='angle'){var r=(isFinite(+it.r)&&+it.r>0)?clamp(+it.r,10,70):16+5*(cnt[it.at]=(cnt[it.at]||0)+1)-5,c=CL[it.c]||'w1';
+          g.appendChild(se('path',{'class':'wg '+c,d:'M'+V[0]+' '+V[1]+'L'+(V[0]+r*Math.cos(a1))+' '+(V[1]+r*Math.sin(a1))+'A'+r+' '+r+' 0 0 '+(dd>0?1:0)+' '+(V[0]+r*Math.cos(a2))+' '+(V[1]+r*Math.sin(a2))+'Z'}));
+          if(it.label){var m=a1+dd/2;g.appendChild(se('text',{'class':'lbl sm',x:V[0]+(r+11)*Math.cos(m),y:V[1]+(r+11)*Math.sin(m),'text-anchor':'middle','dominant-baseline':'central'},String(it.label)))}}
+        else{var s=9,u=[Math.cos(a1),Math.sin(a1)],w=[Math.cos(a2),Math.sin(a2)];
+          g.appendChild(se('path',{'class':'ln thin',d:'M'+(V[0]+s*u[0])+' '+(V[1]+s*u[1])+'L'+(V[0]+s*(u[0]+w[0]))+' '+(V[1]+s*(u[1]+w[1]))+'L'+(V[0]+s*w[0])+' '+(V[1]+s*w[1])}))}
+        lab(g,it.at);lab(g,it.p);lab(g,it.q)}
+      else if((k0==='seg'||k0==='aux')&&pts[it.a]&&pts[it.b]){var P1=pts[it.a],P2=pts[it.b];
+        if(k0==='aux')g.appendChild(se('line',{'class':'ln dash',x1:P1[0],y1:P1[1],x2:P2[0],y2:P2[1]}));
+        else{g.appendChild(se('line',{'class':'ln',style:'stroke:'+(STR[it.c]||STR.r)+';stroke-width:3.6',x1:P1[0],y1:P1[1],x2:P2[0],y2:P2[1]}));
+          var nt=clamp(Math.round(+it.ticks||0),0,3),an=ang(P1[0],P1[1],P2[0],P2[1])+Math.PI/2,mx=(P1[0]+P2[0])/2,my=(P1[1]+P2[1])/2;
+          for(var t=0;t<nt;t++){var o=(t-(nt-1)/2)*5;g.appendChild(se('line',{'class':'ln thin',x1:mx+o*Math.cos(an-Math.PI/2)-6*Math.cos(an),y1:my+o*Math.sin(an-Math.PI/2)-6*Math.sin(an),x2:mx+o*Math.cos(an-Math.PI/2)+6*Math.cos(an),y2:my+o*Math.sin(an-Math.PI/2)+6*Math.sin(an)}))}}
+        lab(g,it.a);lab(g,it.b)}
+      else if(k0==='circ'&&pts[it.o]&&pts[it.t]){g.appendChild(se('circle',{'class':'ln dash thin',cx:pts[it.o][0],cy:pts[it.o][1],r:Math.hypot(pts[it.t][0]-pts[it.o][0],pts[it.t][1]-pts[it.o][1])}))}
+      else if(k0==='len'&&pts[it.a]&&pts[it.b]){var Pa=pts[it.a],Pb=pts[it.b],lx=(Pa[0]+Pb[0])/2,ly=(Pa[1]+Pb[1])/2,la=ang(Pa[0],Pa[1],Pb[0],Pb[1])+Math.PI/2,ls=((lx-cenx)*Math.cos(la)+(ly-ceny)*Math.sin(la))>=0?1:-1;
+        g.appendChild(se('text',{'class':'lbl sm',x:lx+ls*12*Math.cos(la),y:ly+ls*12*Math.sin(la),'text-anchor':'middle','dominant-baseline':'central'},String(it.label||'')))}
+      else if(k0==='par'&&pts[it.a]&&pts[it.b]&&pts[it.c]&&pts[it.d]){[[it.a,it.b],[it.c,it.d]].forEach(function(s){var p=pts[s[0]],q=pts[s[1]],a=ang(p[0],p[1],q[0],q[1]),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;
+          g.appendChild(se('path',{'class':'ln thin',d:'M'+(mx-5*Math.cos(a)-4*Math.sin(a))+' '+(my-5*Math.sin(a)+4*Math.cos(a))+'L'+(mx+3*Math.cos(a))+' '+(my+3*Math.sin(a))+'L'+(mx-5*Math.cos(a)+4*Math.sin(a))+' '+(my-5*Math.sin(a)-4*Math.cos(a))}))})}
+    })}
+  var gg=se('g',{'data-s':'g'});svg.appendChild(gg);drawItems(gg,Array.isArray(d.given)?d.given:[]);
+  (Array.isArray(d.steps)?d.steps:[]).forEach(function(st,i){
+    var g=se('g',{'data-s':String(i+1),'data-keep':(Array.isArray(st&&st.keep)?st.keep.filter(function(v){return isFinite(+v)}).join(','):'')});svg.appendChild(g);
+    drawItems(g,Array.isArray(st&&st.draw)?st.draw:[])});
+  return svg;
+}
+
+function wrapZoom(svg){
+  var wrap=el('div','dgw'),W0=300,H0=240,z=1,vx=0,vy=0,ptr={},d0=0,z0=1;
+  wrap.appendChild(svg);
+  function icon(p){return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">'+p+'</svg>'}
+  function apply(){var w=W0/z,h=H0/z;vx=clamp(vx,0,W0-w);vy=clamp(vy,0,H0-h);svg.setAttribute('viewBox',vx+' '+vy+' '+w+' '+h);wrap.classList.toggle('zm',z>1.001);bi.disabled=z>=4;bo.disabled=z<=1.001;br.disabled=z<=1.001}
+  function zoomTo(nz,fx,fy){nz=clamp(nz,1,4);var w=W0/z,h=H0/z,px=vx+fx*w,py=vy+fy*h;z=nz;vx=px-fx*W0/z;vy=py-fy*H0/z;apply()}
+  var zc=el('div','zc'),bi=el('button'),bo=el('button'),br=el('button');
+  bi.innerHTML=icon('<path d="M8 2v12M2 8h12"/>');bo.innerHTML=icon('<path d="M2 8h12"/>');br.innerHTML=icon('<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>');
+  bi.setAttribute('aria-label','放大圖解');bo.setAttribute('aria-label','縮小圖解');br.setAttribute('aria-label','還原圖解大小');bi.title='放大';bo.title='縮小';br.title='還原';
+  [bi,bo,br].forEach(function(b){b.type='button';zc.appendChild(b)});wrap.appendChild(zc);
+  bi.onclick=function(){zoomTo(z*1.5,.5,.5)};bo.onclick=function(){zoomTo(z/1.5,.5,.5)};br.onclick=function(){z=1;vx=0;vy=0;apply()};
+  function frac(e){var r=svg.getBoundingClientRect();return[clamp((e.clientX-r.left)/r.width,0,1),clamp((e.clientY-r.top)/r.height,0,1)]}
+  svg.addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();var f=frac(e);zoomTo(z*(e.deltaY<0?1.15:1/1.15),f[0],f[1])},{passive:false});
+  svg.addEventListener('dblclick',function(e){var f=frac(e);if(z>1.001){z=1;vx=0;vy=0;apply()}else zoomTo(2.2,f[0],f[1])});
+  svg.addEventListener('pointerdown',function(e){ptr[e.pointerId]={x:e.clientX,y:e.clientY};try{svg.setPointerCapture(e.pointerId)}catch(x){}var k=Object.keys(ptr);if(k.length===2){var a=ptr[k[0]],b=ptr[k[1]];d0=Math.hypot(a.x-b.x,a.y-b.y);z0=z}});
+  svg.addEventListener('pointermove',function(e){var q=ptr[e.pointerId];if(!q)return;var k=Object.keys(ptr);
+    if(k.length===2){ptr[e.pointerId]={x:e.clientX,y:e.clientY};var a=ptr[k[0]],b=ptr[k[1]],dd=Math.hypot(a.x-b.x,a.y-b.y);if(d0>0){var r=svg.getBoundingClientRect(),mx=((a.x+b.x)/2-r.left)/r.width,my=((a.y+b.y)/2-r.top)/r.height;zoomTo(z0*dd/d0,clamp(mx,0,1),clamp(my,0,1))}return}
+    if(z>1.001){var r2=svg.getBoundingClientRect();vx-=(e.clientX-q.x)*(W0/z)/r2.width;vy-=(e.clientY-q.y)*(H0/z)/r2.height;ptr[e.pointerId]={x:e.clientX,y:e.clientY};apply()}});
+  function up(e){delete ptr[e.pointerId]}
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  apply();return wrap}
+function svRender(d,opts){
+  var out=$('svOut');var sb=$('svBody');if(sb)sb.classList.add('done');out.textContent='';
+  var steps=Array.isArray(d.steps)?d.steps:[],svg=buildFig(d);if(svg)out.appendChild(wrapZoom(svg));
+  var ol=el('ol','st sv-steps'),q=el('li','',d.question?'題目：'+String(d.question):'題目');q.dataset.i='0';ol.appendChild(q);
+  var gtxt=Array.isArray(d.givenText)?d.givenText.filter(function(x){return typeof x==='string'&&x}):[];
+  if(gtxt.length){q.appendChild(el('div','sv-gvt','已知條件（已標喺圖上）：'));var gu=el('ul','sv-gv');gtxt.forEach(function(x){gu.appendChild(el('li','',x))});q.appendChild(gu)}
+  steps.forEach(function(st,n){var li=el('li');li.dataset.i=String(n+1);li.appendChild(el('span','',String(st&&st.claim||'')));
+    if(st&&st.why){var w=el('span','sv-why');w.appendChild(el('code','',String(st.why)));li.appendChild(w)}
+    var i=Number(st&&st.idx);if(st&&st.idx!=null&&isFinite(i)&&i>=0&&i<RR.length){var b=el('button','sv-chip',RR[i].zh+' ▾');b.dataset.show=String(i);b.setAttribute('aria-expanded','false');li.appendChild(b)}
+    if(n===steps.length-1&&d.answer)li.appendChild(el('div','sv-ans','答案：'+String(d.answer)));
+    ol.appendChild(li)});
+  out.appendChild(ol);
+  var ctl=el('div','ctl'),bp=el('button','','上一步'),cn=el('span','cnt'),bn=el('button','','下一步'),bl=el('button','','自動播放');
+  bp.dataset.act='prev';bn.dataset.act='next';bl.dataset.act='play';[bp,cn,bn,bl].forEach(function(x){ctl.appendChild(x)});out.appendChild(ctl);
+  if(d.note)out.appendChild(el('p','sv-note',String(d.note)));
+  out.appendChild(el('p','sv-note','解答由 AI 產生，請自行核對。'));
+  pmax=steps.length;ps=0;
+  if(opts&&opts.gate){
+    ol.hidden=true;ctl.hidden=true;
+    var gate=el('div','sv-gate');if(d.src)gate.appendChild(el('div','sv-src',d.src));
+    var qt=el('div','sv-qt');String(d.question||'').split('\n').forEach(function(ln){qt.appendChild(el('p','',ln))});gate.appendChild(qt);
+    if(gtxt.length){gate.appendChild(el('div','sv-gvt','已知條件（已標喺圖上）：'));var gl=el('ul','sv-gv');gtxt.forEach(function(x){gl.appendChild(el('li','',x))});gate.appendChild(gl)}
+    gate.appendChild(el('p','sv-note','先自己諗、自己做。做完再撳下面個掣，睇一步步圖解同答案。'));
+    var go=el('button','btn','我做完了，開始解題');go.onclick=function(){gate.remove();ol.hidden=false;ctl.hidden=false;ps=0;applyStep()};
+    gate.appendChild(go);out.insertBefore(gate,ol);applyStep();
+  }else{applyStep()}
+}
+function miniLoop(now){
+  MINI=MINI.filter(function(m){return m.c.isConnected});
+  if(!MINI.length){miniRaf=0;return}
+  var sv=cx;
+  MINI.forEach(function(m){var f=M[m.idx],t=(now-m.t0)/1000,u=reduce?.5:.5+.5*Math.sin(TAU*t/8),g=f.geo(u),c=m.c.getContext('2d');
+    c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,m.w,m.h);cx=c;
+    draw({k:m.k,f:f,x:m.w/2,y:m.y,am:1},g.items,1,1,false);cx=sv});
+  cx=sv;miniRaf=requestAnimationFrame(miniLoop)}
+var MINI=[],miniRaf=0;
+function reasonDetail(idx){
+  var r=RR[idx],d=el('div','sv-rd'),f=M[idx];
+  var w=Math.min(300,Math.max(200,panel.clientWidth-60)),h=150,c=document.createElement('canvas');c.className='sv-rc';c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';
+  c.setAttribute('role','img');c.setAttribute('aria-label',r.zh+' 嘅動態圖形');d.appendChild(c);
+  var kk=Math.min(h/3.4,(w-20)/(2*f.hw+.4));
+  MINI.push({c:c,idx:idx,w:w,h:h,k:kk,y:f.kind==='sky'?h/2:h-8-(f.bot||0)*kk,t0:performance.now()});if(!miniRaf)miniRaf=requestAnimationFrame(miniLoop);
+  var ab=el('div','ab');ab.appendChild(el('span','','答案寫法'));ab.appendChild(el('code','',r.ab));d.appendChild(ab);
+  d.appendChild(el('p','',r.tx));if(r.tp){var tp=el('p','tip');tp.appendChild(el('b','','注意'));tp.appendChild(document.createTextNode(r.tp));d.appendChild(tp)}
+  var j=el('button','sv-chip sv-jg','喺叢林睇呢個圖形');j.dataset.jungle=String(idx);d.appendChild(j);
+  return d}
+panel.addEventListener('click',function(e){
+  var jb=e.target.closest('[data-jungle]');
+  if(jb){var idx=+jb.dataset.jungle,n0=scene.length,o=ensure(idx,false);
+    if(scene.length>n0){o.mode='fly';o.sc=1.1;o.k0=k*1.1;o.k=o.k0;o.x0=W<820?W/2:(W-390)/2;o.y0=skyRange()[0]+.8*k;o.t=0;o.ay=0}
+    if(window.__svFs)setFs(false);setPin(o);var s=$('svSt');if(s)s.textContent='已喺叢林叫出「'+RR[idx].zh+'」，左右移動滑鼠可以改角度。'+(W<820?'（關閉解題卡可以睇到圖形）':'');return}
+  var b=e.target.closest('[data-show]');if(!b)return;
+  var li=b.parentNode,old=li.querySelector('.sv-rd');
+  if(old){old.remove();b.setAttribute('aria-expanded','false');b.textContent=RR[+b.dataset.show].zh+' ▾';return}
+  li.appendChild(reasonDetail(+b.dataset.show));b.setAttribute('aria-expanded','true');b.textContent=RR[+b.dataset.show].zh+' ▴';
+  var dd=li.querySelector('.sv-rd');if(dd.scrollIntoView)dd.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+});
+$('bSolve').addEventListener('click',function(){panelMode==='solve'?closePanel():openSolve()});
+
 
 /* ---- interaction ---- */
 function pickAt(x,y){var best=null,bd=1e9;scene.forEach(function(o){var d=Math.hypot(o.x-x,o.y-y);if(d<o.R&&d<bd){bd=d;best=o}});return best}
